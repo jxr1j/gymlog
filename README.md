@@ -31,7 +31,8 @@ wenn die letzte Sicherung über 14 Tage her ist.
 - **Ernährung:** Tagesansicht mit kcal, Protein, KH und Fett gegen das Ziel, vier
   Mahlzeiten, eigene Lebensmittel (pro 100 g, Portionen wie „1 Scoop = 30 g“),
   Zuletzt/Häufig/Favoriten, Standardmahlzeiten, Mahlzeit von gestern wiederholen oder
-  von einem anderen Tag kopieren, „Tag vollständig erfasst“.
+  von einem anderen Tag kopieren, „Tag vollständig erfasst“. Schnelleintrag ohne
+  Lebensmittel (z. B. „Restaurant“: nur kcal, Makros optional).
 - **Barcode-Scanner:** bekannte Produkte offline, neue über Open Food Facts (es wird nur
   der Barcode übertragen); Werte vor dem Speichern prüfen und ergänzen.
 - **Ziele:** Grundumsatz (Mifflin-St Jeor) × Aktivität, Ziel Aufbau/Halten/Definieren,

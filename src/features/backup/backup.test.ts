@@ -307,3 +307,63 @@ describe('nutritionToCsv', () => {
     expect(nutritionToCsv([], [], []).slice(1)).toBe('Datum;kcal;Protein (g);KH (g);Fett (g);Vollständig;Gewicht (kg);Trendgewicht (kg)');
   });
 });
+
+describe('quick entries in backups', () => {
+  const quick = (id: string, date: string, kcal: number, extra: Partial<FoodEntry> = {}): FoodEntry => ({
+    id,
+    date,
+    meal: 'dinner',
+    name: 'Restaurant',
+    per100: { kcal, protein: 35, carbs: 90, fat: 38 },
+    grams: 100,
+    quick: true,
+    createdAt: 5,
+    ...extra,
+  });
+
+  it('round-trips quick entries unchanged', async () => {
+    await addNutrition(db);
+    await db.foodEntries.bulkPut([quick('q1', '2026-12-01', 850), quick('q2', '2026-12-02', 420, { meal: 'snack', name: 'Kuchen' })]);
+    const before = await tables(db);
+    const b = parseBackup(JSON.stringify(await createBackup(db, 1000)));
+    expect(b.nutrition?.foodEntries.filter((e) => e.quick).map((e) => e.id)).toEqual(['q1', 'q2']);
+
+    await db.foodEntries.clear();
+    await restoreBackup(db, b, seed);
+    expect(await tables(db)).toEqual(before);
+    expect(await db.foodEntries.get('q1')).toEqual(quick('q1', '2026-12-01', 850));
+  });
+
+  it('validates the quick flag and normalizes odd quick entries', () => {
+    const base = { app: 'gymlog', format: 2, exercises: [], routines: [], workouts: [] };
+    const parse = (foodEntries: unknown[]) => parseBackup(JSON.stringify({ ...base, nutrition: { foodEntries } }));
+    expect(() => parse([quick('q', '2026-12-01', 850, { quick: 'yes' as never })])).toThrow('Eintrag 1 ist ungültig');
+    expect(() => parse([quick('q', '2026-12-01', -1)])).toThrow('Eintrag 1');
+
+    const [odd, plain] = parse([
+      quick('q', '2026-12-01', 400, { grams: 250, foodId: 'f1', portion: { label: 'Stück', grams: 125, count: 2 }, name: '' }),
+      { ...quick('p', '2026-12-01', 100), quick: false, foodId: 'f1' },
+    ]).nutrition!.foodEntries;
+    expect(odd).toEqual({
+      id: 'q',
+      date: '2026-12-01',
+      meal: 'dinner',
+      name: 'Schnelleintrag',
+      per100: { kcal: 1000, protein: 87.5, carbs: 225, fat: 95 },
+      grams: 100,
+      quick: true,
+      createdAt: 5,
+    });
+    expect('quick' in plain).toBe(false);
+  });
+
+  it('still imports entries without the flag (older backups)', () => {
+    const parsed = parseBackup(JSON.stringify({ app: 'gymlog', format: 2, nutrition: { foodEntries: [entry('e1', '2026-12-01', 80)] } }));
+    expect(parsed.nutrition?.foodEntries).toEqual([entry('e1', '2026-12-01', 80)]);
+  });
+
+  it('counts quick entries in the CSV', () => {
+    const csv = nutritionToCsv([entry('e1', '2026-12-01', 80), quick('q', '2026-12-01', 850)], [{ date: '2026-12-01', complete: true }], []);
+    expect(csv.slice(1).split('\r\n')[1]).toBe('2026-12-01;1146;45,4;137,2;43,6;ja;;');
+  });
+});

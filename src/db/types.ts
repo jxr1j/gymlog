@@ -186,6 +186,12 @@ export interface FoodEntry extends Amount {
   brand?: string;
   per100: Nutrients;
   createdAt: number;
+  /**
+   * Quick entry without a food ("Restaurant", "Geburtstagskuchen"): `per100` holds
+   * the entered totals and `grams` is always 100, so every sum (day, card, adaptive
+   * need, CSV) works unchanged. Never has `foodId` or `portion`.
+   */
+  quick?: true;
 }
 
 export interface MealTemplateItem extends Amount {

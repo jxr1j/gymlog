@@ -247,6 +247,21 @@ Erfassen:
   Standardmahlzeiten (ein Tipp, danach Mengen änderbar), Mahlzeit von gestern
   wiederholen oder von einem anderen Tag kopieren. Bekanntes Lebensmittel in 3 Tipps
   (+, Lebensmittel, Eintragen – Menge wie beim letzten Mal vorbelegt).
+- **Schnelleintrag** (Restaurant, Geburtstagskuchen): auf der Hinzufügen-Seite neben
+  „Scannen“ und „Neu anlegen“, bei einer Suche ohne Treffer auch mit dem Suchtext als
+  Bezeichnung. Felder: Bezeichnung (leer = „Schnelleintrag“), kcal (Pflicht), Protein,
+  KH, Fett (leer = 0). Mahlzeit und Datum wie bei normalen Einträgen. In der Tagesansicht
+  mit ⚡-Hinweis statt Grammangabe; Antippen öffnet die Werte, Wischen löscht. Zählt in
+  allen Summen, nicht unter „Zuletzt/Häufig verwendet“; Wiederholen und Kopieren nehmen
+  ihn mit. Beim Speichern als Standardmahlzeit wird er mit Hinweis weggelassen:
+  Standardmahlzeiten bestehen aus Lebensmitteln, deren Werte zentral gepflegt werden;
+  ein Schnelleintrag ist eine einmalige Schätzung – Wiederkehrendes gehört als
+  Lebensmittel angelegt.
+  Datenmodell: normaler `FoodEntry` mit `quick: true`, ohne `foodId`/`portion`;
+  `per100` enthält die eingegebenen Summen, `grams` ist immer 100. So rechnen Summen,
+  Startscreen-Karte, adaptiver Bedarf und CSV unverändert richtig. Keine neue Tabelle,
+  keine Schema-Migration, Backup-Format bleibt 2 (Import prüft und normalisiert das Feld;
+  Sicherungen ohne das Feld bleiben gültig).
 - **Barcode-Scanner** (@zxing/browser, nur bei Bedarf geladen, EAN-13/EAN-8):
   zuerst lokal (offline), sonst Open Food Facts (`/api/v2/product/<barcode>.json`,
   nur der Barcode wird gesendet). Ergebnis als vorausgefülltes, editierbares Formular;

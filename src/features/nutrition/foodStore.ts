@@ -26,9 +26,9 @@ export function normalizePortionLabel(label: string): string {
   return label.trim().replace(/^1\s*[x×]?\s+/i, '').replace(/\s+/g, ' ');
 }
 
-/** Recently and frequently used foods, derived from the entries. */
+/** Recently and frequently used foods, derived from the entries (quick entries never count). */
 export function usageStats(entries: FoodEntry[], today: DayKey, opts = { recent: 6, frequent: 8, days: 90 }) {
-  const sorted = [...entries].filter((e) => e.foodId).sort((a, b) => b.createdAt - a.createdAt);
+  const sorted = [...entries].filter((e) => e.foodId && !e.quick).sort((a, b) => b.createdAt - a.createdAt);
   const recent: string[] = [];
   for (const e of sorted) {
     if (!recent.includes(e.foodId!)) recent.push(e.foodId!);
@@ -132,6 +132,56 @@ export async function updateEntry(database: GymDB, id: string, patch: Partial<Pi
   await database.foodEntries.put(next);
 }
 
+// ---------- Quick entries ----------
+
+export const QUICK_NAME = 'Schnelleintrag';
+
+export interface QuickValues {
+  /** empty → "Schnelleintrag" */
+  name: string;
+  /** totals of the entry; missing macros are 0 */
+  nutrients: Nutrients;
+}
+
+const round1 = (n: number) => Math.round(n * 10) / 10;
+
+/** Fields of a quick entry: the totals stored as per100 of exactly 100 g. */
+export function quickFields(values: QuickValues): Pick<FoodEntry, 'name' | 'per100' | 'grams' | 'quick'> {
+  const n = values.nutrients;
+  const clean = (v: number) => (Number.isFinite(v) && v > 0 ? v : 0);
+  return {
+    name: values.name.trim().replace(/\s+/g, ' ') || QUICK_NAME,
+    per100: { kcal: Math.round(clean(n.kcal)), protein: round1(clean(n.protein)), carbs: round1(clean(n.carbs)), fat: round1(clean(n.fat)) },
+    grams: 100,
+    quick: true,
+  };
+}
+
+export async function addQuickEntry(database: GymDB, date: DayKey, meal: MealType, values: QuickValues, now = Date.now()): Promise<FoodEntry> {
+  const entry: FoodEntry = { id: newId(), date, meal, ...quickFields(values), createdAt: now };
+  await database.foodEntries.add(entry);
+  return entry;
+}
+
+export async function updateQuickEntry(database: GymDB, id: string, values: QuickValues, meal: MealType): Promise<void> {
+  const current = await database.foodEntries.get(id);
+  if (!current?.quick) return;
+  await database.foodEntries.put({ ...current, ...quickFields(values), meal });
+}
+
+/**
+ * Brings a stored quick entry into the canonical form (grams 100, no food, no portion).
+ * Used on import so hand-edited or future backups stay consistent.
+ */
+export function normalizeQuickEntry(e: FoodEntry): FoodEntry {
+  if (!e.quick) {
+    const { quick: _drop, ...rest } = e;
+    return rest;
+  }
+  const { foodId: _f, portion: _p, brand: _b, ...rest } = e;
+  return { ...rest, ...quickFields({ name: e.name, nutrients: nutrientsFor(e.per100, e.grams) }) };
+}
+
 export async function deleteEntries(database: GymDB, ids: string[]): Promise<void> {
   await database.foodEntries.bulkDelete(ids);
 }
@@ -153,8 +203,12 @@ export const yesterday = (date: DayKey) => addDays(date, -1);
 
 // ---------- Meal templates ----------
 
+/**
+ * Saves the foods of a meal as template. Quick entries are left out: a template is a
+ * set of foods whose values are maintained in one place, a quick entry a one-off estimate.
+ */
 export async function saveTemplateFromMeal(database: GymDB, name: string, date: DayKey, meal: MealType, now = Date.now()): Promise<MealTemplate> {
-  const entries = (await entriesOf(database, date, meal)).filter((e) => e.foodId);
+  const entries = (await entriesOf(database, date, meal)).filter((e) => e.foodId && !e.quick);
   const template: MealTemplate = {
     id: newId(),
     name: name.trim(),

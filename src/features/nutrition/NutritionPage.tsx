@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, MoreHorizontal, Plus, Scale, Target } from 'lucide-react';
+import { ChevronLeft, ChevronRight, MoreHorizontal, Plus, Scale, Target, Zap } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { IconButton, Page } from '../../components/Page';
@@ -13,8 +13,9 @@ import { mealForTime, MEALS } from '../../lib/nutrition';
 import { WeightSheet } from '../body/WeightSheet';
 import { useWeights } from '../body/weightStore';
 import { AmountSheet } from './AmountSheet';
-import { dayTotals, deleteEntries, entryNutrients, setDayComplete, toggleFavorite, updateEntry } from './foodStore';
+import { dayTotals, deleteEntries, entryNutrients, setDayComplete, toggleFavorite, updateEntry, updateQuickEntry } from './foodStore';
 import { MealMenuSheet } from './MealMenuSheet';
+import { QuickEntrySheet } from './QuickEntrySheet';
 import { amountText, grams, kcal } from './nutritionFormat';
 import { useDayEntries, useDayLog, useFoods } from './useNutritionData';
 import { useTargets } from './useTargets';
@@ -154,10 +155,16 @@ export default function NutritionPage() {
                           <span className="flex min-h-14 items-center gap-3 px-4 py-2">
                             <span className="min-w-0 flex-1">
                               <span className="block truncate">{e.name}</span>
-                              <span className="block truncate text-sm text-zinc-500">
-                                {amountText(e)}
-                                {e.brand ? ` · ${e.brand}` : ''}
-                              </span>
+                              {e.quick ? (
+                                <span className="flex items-center gap-1 text-sm text-zinc-500">
+                                  <Zap size={13} className="shrink-0 text-amber-300" aria-hidden /> Schnelleintrag
+                                </span>
+                              ) : (
+                                <span className="block truncate text-sm text-zinc-500">
+                                  {amountText(e)}
+                                  {e.brand ? ` · ${e.brand}` : ''}
+                                </span>
+                              )}
                             </span>
                             <span className="text-right tabular-nums">
                               <span className="block font-semibold">{kcal(n.kcal)}</span>
@@ -192,7 +199,24 @@ export default function NutritionPage() {
         <Plus size={28} />
       </button>
 
-      {editing && (
+      {editing?.quick && (
+        <QuickEntrySheet
+          key={editing.id}
+          mode="edit"
+          initial={{ name: editing.name, nutrients: editing.per100 }}
+          meal={editing.meal}
+          onClose={() => setEditing(null)}
+          onDelete={() => {
+            void deleteEntries(db, [editing.id]);
+            setEditing(null);
+          }}
+          onSubmit={(values, meal) => {
+            void updateQuickEntry(db, editing.id, values, meal);
+            setEditing(null);
+          }}
+        />
+      )}
+      {editing && !editing.quick && (
         <AmountSheet
           key={editing.id}
           mode="edit"

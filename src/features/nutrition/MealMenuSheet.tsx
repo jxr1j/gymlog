@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { BookmarkPlus, CalendarDays, Copy, Trash2 } from 'lucide-react';
+import { BookmarkPlus, CalendarDays, Copy, Trash2, Zap } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '../../components/Button';
 import { Segmented } from '../../components/Segmented';
@@ -22,6 +22,9 @@ export function MealMenuSheet({ date, meal, entries, onClose }: { date: string; 
   const yesterdayCount = useLiveQuery(async () => (await entriesOf(db, yesterday, meal)).length, [yesterday, meal]);
   const sourceCount = useLiveQuery(async () => (await entriesOf(db, source.date, source.meal)).length, [source.date, source.meal]);
   const label = MEAL_LABELS[meal];
+  // templates hold foods only; quick entries are one-off estimates and are left out
+  const foodCount = entries.filter((e) => e.foodId && !e.quick).length;
+  const quickCount = entries.filter((e) => e.quick).length;
 
   const copy = async (from: { date: string; meal: MealType }) => {
     await copyMeal(db, from, { date, meal });
@@ -40,10 +43,19 @@ export function MealMenuSheet({ date, meal, entries, onClose }: { date: string; 
           <SheetOption onClick={() => setView('copy')}>
             <CalendarDays size={20} className="mr-3 text-zinc-400" /> Von anderem Tag kopieren …
           </SheetOption>
-          {entries.some((e) => e.foodId) && (
+          {foodCount > 0 && (
             <SheetOption onClick={() => setView('template')}>
               <BookmarkPlus size={20} className="mr-3 text-zinc-400" /> Als Standardmahlzeit speichern
             </SheetOption>
+          )}
+          {foodCount === 0 && quickCount > 0 && (
+            <div className="flex min-h-12 items-center px-3 text-zinc-500">
+              <BookmarkPlus size={20} className="mr-3 shrink-0" aria-hidden />
+              <span>
+                Als Standardmahlzeit speichern
+                <span className="block text-xs">Geht nicht mit nur Schnelleinträgen</span>
+              </span>
+            </div>
           )}
           {entries.length > 0 && (
             <SheetOption onClick={() => setView('clear')}>
@@ -90,7 +102,16 @@ export function MealMenuSheet({ date, meal, entries, onClose }: { date: string; 
             aria-label="Name der Standardmahlzeit"
             className="h-12 w-full rounded-xl bg-zinc-800 px-3 outline-none focus:ring-2 focus:ring-accent"
           />
-          <p className="text-sm text-zinc-400">{plural(entries.filter((e) => e.foodId).length, 'Lebensmittel wird', 'Lebensmittel werden')} mit den aktuellen Mengen gespeichert.</p>
+          <p className="text-sm text-zinc-400">{plural(foodCount, 'Lebensmittel wird', 'Lebensmittel werden')} mit den aktuellen Mengen gespeichert.</p>
+          {quickCount > 0 && (
+            <p className="flex gap-2 text-sm text-amber-200">
+              <Zap size={16} className="mt-0.5 shrink-0" aria-hidden />
+              <span>
+                {quickCount === 1 ? 'Der Schnelleintrag wird' : `Die ${quickCount} Schnelleinträge werden`} nicht übernommen: Standardmahlzeiten bestehen nur aus
+                Lebensmitteln. Was du öfter isst, legst du am besten als Lebensmittel an.
+              </span>
+            </p>
+          )}
           <Button type="submit" className="w-full" disabled={!name.trim()}>
             Speichern
           </Button>

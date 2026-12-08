@@ -22,7 +22,7 @@ import { isMuscleGroup } from '../../domain/muscles';
 import { isCountable, setVolume } from '../../lib/calc';
 import { isDayKey } from '../../lib/days';
 import { sortWeights, trendAt } from '../../lib/weight';
-import { entryNutrients } from '../nutrition/foodStore';
+import { entryNutrients, normalizeQuickEntry } from '../nutrition/foodStore';
 import { ACTIVITY_LEVELS, MEALS } from '../../lib/nutrition';
 import { SET_TYPE_LABELS } from '../workout/setLabels';
 
@@ -190,7 +190,8 @@ function validEntry(e: unknown): e is FoodEntry {
     isOptStr(e.foodId) &&
     validNutrients(e.per100) &&
     isNonNeg(e.grams) &&
-    validPortionAmount(e.portion)
+    validPortionAmount(e.portion) &&
+    (e.quick === undefined || typeof e.quick === 'boolean')
   );
 }
 
@@ -241,7 +242,8 @@ function parseNutrition(n: unknown): NutritionBackup {
     goals: parseGoals(data.goals),
     foods,
     mealTemplates: checkList(data.mealTemplates, 'Standardmahlzeit', validTemplate).map(withCreated),
-    foodEntries: checkList(data.foodEntries, 'Eintrag', validEntry).map(withCreated),
+    // quick entries (format 2 from this version on) are brought into their canonical form
+    foodEntries: checkList(data.foodEntries, 'Eintrag', validEntry).map((e) => normalizeQuickEntry(withCreated(e))),
     days,
     weights,
   };

@@ -1,4 +1,4 @@
-import { ChevronRight, Layers, Plus, ScanBarcode, Search, Star, X } from 'lucide-react';
+import { ChevronRight, Layers, Plus, ScanBarcode, Search, Star, X, Zap } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { Button } from '../../components/Button';
@@ -11,7 +11,8 @@ import { plural } from '../../lib/format';
 import { mealForTime, MEALS } from '../../lib/nutrition';
 import { useBack } from '../../hooks/useBack';
 import { AmountSheet } from './AmountSheet';
-import { addEntry, addTemplate, defaultAmount, searchFoods, takePendingPick, templateNutrients, toggleFavorite } from './foodStore';
+import { QuickEntrySheet } from './QuickEntrySheet';
+import { addEntry, addQuickEntry, addTemplate, defaultAmount, searchFoods, takePendingPick, templateNutrients, toggleFavorite } from './foodStore';
 import { amountText, kcal } from './nutritionFormat';
 import { useFoods, useTemplates, useUsage } from './useNutritionData';
 
@@ -29,6 +30,8 @@ export default function AddFoodPage() {
   const back = useBack(`/nutrition?date=${date}`);
   const [query, setQuery] = useState('');
   const [picked, setPicked] = useState<Food | null>(null);
+  /** open quick entry sheet, with a suggested name */
+  const [quick, setQuick] = useState<string | null>(null);
 
   const foods = useFoods();
   const templates = useTemplates();
@@ -100,16 +103,16 @@ export default function AddFoodPage() {
           <Button variant="secondary" className="mt-3 w-full" onClick={() => navigate(newFoodPath)}>
             <Plus size={20} /> „{query.trim()}“ neu anlegen
           </Button>
+          <Button variant="secondary" className="mt-2 w-full" onClick={() => setQuick(query.trim())}>
+            <Zap size={20} /> Als Schnelleintrag erfassen
+          </Button>
         </>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-2">
-            <Button variant="secondary" onClick={scan}>
-              <ScanBarcode size={20} /> Scannen
-            </Button>
-            <Button variant="secondary" onClick={() => navigate(newFoodPath)}>
-              <Plus size={20} /> Neu anlegen
-            </Button>
+          <div className="grid grid-cols-3 gap-2">
+            <ActionTile icon={<ScanBarcode size={22} />} label="Scannen" onClick={scan} />
+            <ActionTile icon={<Plus size={22} />} label="Neu anlegen" onClick={() => navigate(newFoodPath)} />
+            <ActionTile icon={<Zap size={22} />} label="Schnelleintrag" onClick={() => setQuick('')} />
           </div>
 
           {templates && templates.length > 0 && (
@@ -146,6 +149,20 @@ export default function AddFoodPage() {
         </>
       )}
 
+      {quick !== null && (
+        <QuickEntrySheet
+          mode="add"
+          suggestedName={quick}
+          meal={meal}
+          onClose={() => setQuick(null)}
+          onSubmit={async (values, chosenMeal) => {
+            await addQuickEntry(db, date, chosenMeal, values);
+            setQuick(null);
+            back();
+          }}
+        />
+      )}
+
       {picked && (
         <AmountSheet
           key={picked.id}
@@ -165,6 +182,21 @@ export default function AddFoodPage() {
         />
       )}
     </Page>
+  );
+}
+
+function ActionTile({ icon, label, onClick }: { icon: ReactNode; label: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl bg-zinc-800 px-1 py-2 text-sm font-semibold text-zinc-100 active:bg-zinc-700"
+    >
+      <span className="text-accent" aria-hidden>
+        {icon}
+      </span>
+      <span className="max-w-full hyphens-auto">{label}</span>
+    </button>
   );
 }
 
