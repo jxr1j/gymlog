@@ -9,6 +9,7 @@ import { muscleWeekly } from '../../lib/calc';
 import { PERIODS } from '../../lib/period';
 import { useExercises, exercisePath } from '../exercises/useExercises';
 import { computeMuscleSeries, METRIC_HINTS, METRICS, rangeStart, useDoneWorkouts } from './progressData';
+import { ProgressSwitch } from './ProgressSwitch';
 import { TrendIcon } from './TrendIcon';
 import { useProgressParams } from './useProgressParams';
 
@@ -42,6 +43,7 @@ export default function ProgressPage() {
 
   const filters = (
     <div className="space-y-2 px-4 pb-3">
+      <ProgressSwitch value="training" />
       <Segmented label="Kennzahl" options={METRICS} value={metric} onChange={(m) => set({ metric: m })} />
       <Segmented label="Zeitraum" options={PERIODS} value={period} onChange={(p) => set({ period: p })} />
     </div>
@@ -51,8 +53,8 @@ export default function ProgressPage() {
 
   if (workouts.length === 0) {
     return (
-      <Page title="Fortschritt">
-        <div className="mt-10 rounded-2xl bg-zinc-900 p-6 text-center">
+      <Page title="Fortschritt" sticky={<div className="px-4 pb-3"><ProgressSwitch value="training" /></div>}>
+        <div className="mt-4 rounded-2xl bg-zinc-900 p-6 text-center">
           <p className="font-semibold">Noch keine Daten</p>
           <p className="mt-1 text-sm text-zinc-400">Sobald du ein Workout abgeschlossen hast, siehst du hier deinen Fortschritt pro Muskelgruppe.</p>
         </div>

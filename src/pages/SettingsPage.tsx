@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ChevronRight, Download, FileSpreadsheet, Upload } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useNavigate } from 'react-router';
 import { Chip } from '../components/Chip';
 import { Page } from '../components/Page';
 import { Segmented } from '../components/Segmented';
@@ -25,6 +26,7 @@ const STEPS = [
 const canVibrate = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
 
 export function SettingsPage() {
+  const navigate = useNavigate();
   const settings = useSettings();
   const counts = useLiveQuery(async () => ({
     exercises: await db.exercises.count(),
@@ -90,6 +92,12 @@ export function SettingsPage() {
           />
           <p className="mt-2 text-xs text-zinc-500">Für die − / + Tasten beim Eingeben des Gewichts.</p>
         </div>
+      </Section>
+
+      <Section title="Ernährung & Körper">
+        <Row label="Profil & Ziele" hint="Grösse, Alter, Aktivität, Kalorien- und Makroziele" onClick={() => navigate('/settings/nutrition')}>
+          <ChevronRight size={20} className="text-zinc-600" />
+        </Row>
       </Section>
 
       <Section title="Pausen-Timer">

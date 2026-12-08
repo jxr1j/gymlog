@@ -1,4 +1,4 @@
-import { Bar, BarChart, CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, ComposedChart, Line, LineChart, ReferenceLine, ResponsiveContainer, Scatter, Tooltip, XAxis, YAxis } from 'recharts';
 
 /** Single-series charts on the dark card surface (#18181b). Colour validated: #338ced, ≥ 3:1. */
 export const SERIES = '#338ced';
@@ -149,6 +149,67 @@ export function Sparkline({ values, height = 40 }: { values: number[]; height?: 
         className="absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-zinc-900"
         style={{ left: `${last[0]}%`, top: last[1], background: SERIES }}
       />
+    </div>
+  );
+}
+
+export interface WeightPoint {
+  x: number;
+  kg?: number;
+  trend?: number;
+}
+
+function WeightTooltip({ active, payload, formatX }: { active?: boolean; payload?: { payload: WeightPoint }[]; formatX: (x: number) => string }) {
+  if (!active || !payload?.length) return null;
+  const p = payload[0].payload;
+  const kg = (v: number) => `${String(Math.round(v * 10) / 10).replace('.', ',')} kg`;
+  return (
+    <div className="rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm shadow-lg">
+      <p className="text-zinc-400">{formatX(p.x)}</p>
+      {p.kg !== undefined && <p className="text-zinc-200">Messung: {kg(p.kg)}</p>}
+      {p.trend !== undefined && <p className="font-semibold text-zinc-100">Ø 7 Tage: {kg(p.trend)}</p>}
+    </div>
+  );
+}
+
+/** Weigh-ins as subdued dots, the 7-day average as the line on top. */
+export function WeightChart({ data, formatX, tooltipX = formatX, height = 240 }: { data: WeightPoint[]; formatX: (x: number) => string; tooltipX?: (x: number) => string; height?: number }) {
+  const showDots = data.filter((d) => d.kg !== undefined).length <= 120;
+  // whole-kilogram ticks with a little headroom
+  const values = data.flatMap((d) => [d.kg, d.trend]).filter((v): v is number => v !== undefined);
+  const lo = Math.floor(Math.min(...values) - 0.3);
+  const hi = Math.ceil(Math.max(...values) + 0.3);
+  const step = Math.max(1, Math.ceil((hi - lo) / 5));
+  const ticks: number[] = [];
+  for (let t = lo; t <= hi + 1e-9; t += step) ticks.push(t);
+  return (
+    <div>
+      <ResponsiveContainer width="100%" height={height}>
+        <ComposedChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: -12 }}>
+          <CartesianGrid vertical={false} stroke={GRID} strokeWidth={1} />
+          <XAxis dataKey="x" type="number" scale="time" domain={['dataMin', 'dataMax']} tickFormatter={formatX} tick={TICK} tickLine={false} axisLine={{ stroke: GRID }} minTickGap={28} />
+          <YAxis
+            tickFormatter={(v: number) => String(v)}
+            tick={TICK}
+            tickLine={false}
+            axisLine={false}
+            domain={[lo, ticks[ticks.length - 1]]}
+            ticks={ticks}
+            width={44}
+          />
+          <Tooltip cursor={{ stroke: '#52525b', strokeWidth: 1 }} content={(props) => <WeightTooltip {...(props as object)} formatX={tooltipX} />} />
+          {showDots && <Scatter dataKey="kg" fill={SERIES} fillOpacity={0.4} shape="circle" isAnimationActive={false} />}
+          <Line type="monotone" dataKey="trend" stroke={SERIES} strokeWidth={2} dot={false} activeDot={{ r: 5, fill: SERIES, stroke: '#18181b', strokeWidth: 2 }} connectNulls isAnimationActive={false} />
+        </ComposedChart>
+      </ResponsiveContainer>
+      <div className="mt-2 flex items-center gap-4 text-xs text-zinc-400" aria-hidden>
+        <span className="flex items-center gap-1.5">
+          <span className="size-2.5 rounded-full" style={{ background: SERIES, opacity: 0.4 }} /> Messung
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-0.5 w-4 rounded" style={{ background: SERIES }} /> Ø 7 Tage
+        </span>
+      </div>
     </div>
   );
 }

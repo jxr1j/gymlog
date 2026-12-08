@@ -102,3 +102,111 @@ export interface KvEntry {
   key: string;
   value: unknown;
 }
+
+// ---------- Nutrition and body weight (DB version 2) ----------
+
+/** Local calendar day, "YYYY-MM-DD". */
+export type DayKey = string;
+
+export type Sex = 'male' | 'female';
+export type ActivityLevel = 'sedentary' | 'light' | 'moderate' | 'very' | 'extreme';
+export type GoalType = 'bulk' | 'maintain' | 'cut';
+export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
+
+export interface Profile {
+  heightCm: number;
+  birthDate: DayKey;
+  sex: Sex;
+  activity: ActivityLevel;
+}
+
+export interface NutritionGoals {
+  goal: GoalType;
+  /** kcal added to the daily need, per goal */
+  deltas: Record<GoalType, number>;
+  /** g protein per kg body weight (1.6–2.4) */
+  proteinPerKg: number;
+  /** share of calories from fat in % (20–35) */
+  fatPercent: number;
+  /** which daily need the calorie target is based on */
+  needSource: 'formula' | 'adaptive';
+  /** manual targets; undefined = calculated */
+  overrides: { kcal?: number; protein?: number; carbs?: number; fat?: number };
+}
+
+export const DEFAULT_GOALS: NutritionGoals = {
+  goal: 'maintain',
+  deltas: { bulk: 300, maintain: 0, cut: -500 },
+  proteinPerKg: 2,
+  fatPercent: 25,
+  needSource: 'formula',
+  overrides: {},
+};
+
+export interface Nutrients {
+  kcal: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+}
+
+export interface Portion {
+  id: string;
+  /** e.g. "1 Scoop" */
+  label: string;
+  grams: number;
+}
+
+export interface Food {
+  id: string;
+  name: string;
+  brand?: string;
+  /** EAN-13 / EAN-8 */
+  barcode?: string;
+  /** values per 100 g */
+  per100: Nutrients;
+  portions: Portion[];
+  favorite: boolean;
+  createdAt: number;
+}
+
+/** Amount as entered: grams, or a number of portions. */
+export interface Amount {
+  grams: number;
+  portion?: { label: string; grams: number; count: number };
+}
+
+export interface FoodEntry extends Amount {
+  id: string;
+  date: DayKey;
+  meal: MealType;
+  foodId?: string;
+  /** snapshot at entry time, so later edits of the food don't change history */
+  name: string;
+  brand?: string;
+  per100: Nutrients;
+  createdAt: number;
+}
+
+export interface MealTemplateItem extends Amount {
+  foodId: string;
+}
+
+export interface MealTemplate {
+  id: string;
+  name: string;
+  items: MealTemplateItem[];
+  createdAt: number;
+}
+
+export interface DayLog {
+  date: DayKey;
+  /** all food of the day is logged (used by the adaptive estimate) */
+  complete: boolean;
+}
+
+export interface WeightEntry {
+  date: DayKey;
+  kg: number;
+  updatedAt: number;
+}
