@@ -1,8 +1,9 @@
-import { CalendarDays, Dumbbell, ListChecks, TrendingUp, type LucideIcon } from 'lucide-react';
+import { CalendarDays, Dumbbell, ListChecks, TrendingUp, Utensils, type LucideIcon } from 'lucide-react';
 import { NavLink } from 'react-router';
 
 const TABS: { to: string; label: string; icon: LucideIcon; end?: boolean }[] = [
   { to: '/', label: 'Training', icon: Dumbbell, end: true },
+  { to: '/nutrition', label: 'Ernährung', icon: Utensils },
   { to: '/history', label: 'Verlauf', icon: CalendarDays },
   { to: '/progress', label: 'Fortschritt', icon: TrendingUp },
   { to: '/exercises', label: 'Übungen', icon: ListChecks },

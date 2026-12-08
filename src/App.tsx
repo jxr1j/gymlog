@@ -23,6 +23,10 @@ const MuscleDetailPage = lazy(() => import('./features/progress/MuscleDetailPage
 const ExerciseDetailPage = lazy(() => import('./features/exercises/ExerciseDetailPage'));
 const BodyPage = lazy(() => import('./features/body/BodyPage'));
 const NutritionSettingsPage = lazy(() => import('./features/nutrition/NutritionSettingsPage'));
+const NutritionPage = lazy(() => import('./features/nutrition/NutritionPage'));
+const AddFoodPage = lazy(() => import('./features/nutrition/AddFoodPage'));
+const FoodFormPage = lazy(() => import('./features/nutrition/FoodFormPage'));
+const TemplateEditorPage = lazy(() => import('./features/nutrition/TemplateEditorPage'));
 
 const FOCUS_ROUTES = [/^\/workout$/, /^\/summary\//, /^\/history\/[^/]+\/edit$/];
 
@@ -41,6 +45,11 @@ function Layout() {
             <Route path="/split" element={<SplitEditorPage />} />
             <Route path="/workout" element={<WorkoutPage />} />
             <Route path="/summary/:id" element={<SummaryPage />} />
+            <Route path="/nutrition" element={<NutritionPage />} />
+            <Route path="/nutrition/add" element={<AddFoodPage />} />
+            <Route path="/nutrition/foods/new" element={<FoodFormPage />} />
+            <Route path="/nutrition/foods/:id" element={<FoodFormPage />} />
+            <Route path="/nutrition/templates/:id" element={<TemplateEditorPage />} />
             <Route path="/history" element={<HistoryPage />} />
             <Route path="/history/:id" element={<WorkoutDetailPage />} />
             <Route path="/history/:id/edit" element={<HistoryEditPage />} />

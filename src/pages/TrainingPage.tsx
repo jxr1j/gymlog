@@ -9,6 +9,7 @@ import { db } from '../db/db';
 import type { Routine } from '../db/types';
 import { BackupReminder } from '../features/backup/BackupReminder';
 import { useExercises } from '../features/exercises/useExercises';
+import { NutritionTodayCard } from '../features/nutrition/NutritionTodayCard';
 import { NewRoutineSheet } from '../features/routines/NewRoutineSheet';
 import { nextRoutineId, skipNext } from '../features/split/rotation';
 import { saveSplit } from '../features/split/splitStore';
@@ -90,6 +91,8 @@ export function TrainingPage() {
           )}
         </section>
       )}
+
+      <NutritionTodayCard />
 
       <BackupReminder />
 

@@ -16,6 +16,8 @@ export function useBack(fallback = '/'): () => void {
 /** Parent route used when there is no in-app history to go back to. */
 export function parentPath(pathname: string): string {
   const parts = pathname.split('/').filter(Boolean);
-  if (parts[0] === 'settings' || parts[0] === 'routines' || parts[0] === 'split') return '/';
+  if (parts[0] === 'routines' || parts[0] === 'split') return '/';
+  if (parts[0] === 'settings') return parts.length > 1 ? '/settings' : '/';
+  if (parts[0] === 'nutrition') return '/nutrition';
   return parts.length > 1 ? `/${parts.slice(0, -1).join('/')}` : '/';
 }
