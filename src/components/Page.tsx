@@ -1,6 +1,7 @@
 import { ChevronLeft } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { useNavigate } from 'react-router';
+import { useLocation } from 'react-router';
+import { parentPath, useBack } from '../hooks/useBack';
 
 interface PageProps {
   title: string;
@@ -13,7 +14,8 @@ interface PageProps {
 }
 
 export function Page({ title, back, actions, sticky, children }: PageProps) {
-  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const back_ = useBack(parentPath(pathname));
   return (
     <div className="min-h-full">
       <header className="pt-safe sticky top-0 z-20 bg-zinc-950/95 backdrop-blur">
@@ -21,7 +23,7 @@ export function Page({ title, back, actions, sticky, children }: PageProps) {
           {back ? (
             <button
               type="button"
-              onClick={() => navigate(-1)}
+              onClick={back_}
               className="flex size-12 items-center justify-center rounded-full text-zinc-300 active:bg-zinc-800"
               aria-label="Zurück"
             >

@@ -115,7 +115,6 @@ function emptyBests(): ExerciseBests {
 function addToBests(bests: ExerciseBests, set: WorkoutSet): void {
   const weight = set.weight ?? 0;
   const reps = set.reps ?? 0;
-  bests.hasHistory = true;
   bests.maxWeight = Math.max(bests.maxWeight, weight);
   bests.maxE1rm = Math.max(bests.maxE1rm, e1rm(weight, reps));
   bests.repsAtWeight.set(weight, Math.max(bests.repsAtWeight.get(weight) ?? 0, reps));
@@ -128,7 +127,11 @@ export function bestsBefore(workouts: Workout[], exerciseId: string, before: num
     if (w.status !== 'done' || w.startedAt >= before || w.id === excludeWorkoutId) continue;
     for (const we of w.exercises) {
       if (we.exerciseId !== exerciseId) continue;
-      for (const s of we.sets) if (isCountable(s)) addToBests(bests, s);
+      for (const s of we.sets) {
+        if (!isCountable(s)) continue;
+        addToBests(bests, s);
+        bests.hasHistory = true;
+      }
     }
   }
   return bests;
@@ -136,8 +139,9 @@ export function bestsBefore(workouts: Workout[], exerciseId: string, before: num
 
 /**
  * Flags record sets in order, comparing with history and with earlier sets of the
- * same list. Without any history nothing is flagged (first session sets the baseline).
- * Mutates `bests` so it can be carried across several lists of the same exercise.
+ * same list. Without history from earlier sessions nothing is flagged: the first
+ * session sets the baseline. Mutates `bests` (not `hasHistory`) so it can be carried
+ * across several lists of the same exercise within one session.
  */
 export function detectPrs(bests: ExerciseBests, sets: WorkoutSet[]): Map<string, PrFlags> {
   const flags = new Map<string, PrFlags>();
@@ -173,6 +177,24 @@ export function workoutPrs(workout: Workout, allWorkouts: Workout[]): Map<string
     for (const [id, f] of detectPrs(bests, we.sets)) result.set(id, f);
   }
   return result;
+}
+
+/** Number of record sets per completed workout, computed in one chronological pass. */
+export function prCountsByWorkout(workouts: Workout[]): Map<string, number> {
+  const bests = new Map<string, ExerciseBests>();
+  const counts = new Map<string, number>();
+  for (const w of [...completedWorkouts(workouts)].sort((a, b) => a.startedAt - b.startedAt)) {
+    let count = 0;
+    for (const we of w.exercises) {
+      let b = bests.get(we.exerciseId);
+      if (!b) bests.set(we.exerciseId, (b = emptyBests()));
+      count += detectPrs(b, we.sets).size;
+    }
+    // from the next session on, this one counts as history
+    for (const we of w.exercises) if (we.sets.some(isCountable)) bests.get(we.exerciseId)!.hasHistory = true;
+    counts.set(w.id, count);
+  }
+  return counts;
 }
 
 // ---------- Per exercise ----------

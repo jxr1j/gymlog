@@ -54,3 +54,8 @@ export const formatDate = (ts: number) => dateFormat.format(ts);
 export const formatShortDate = (ts: number) => shortDateFormat.format(ts);
 export const formatTime = (ts: number) => timeFormat.format(ts);
 export const formatMonth = (ts: number) => monthFormat.format(ts);
+
+/** "1 Satz", "3 Sätze", "0,5 Sätze" */
+export function plural(n: number, one: string, many: string, decimals = 0): string {
+  return `${formatNumber(n, decimals)} ${n === 1 ? one : many}`;
+}

@@ -2,18 +2,20 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { Pencil, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
+import { useBack } from '../../hooks/useBack';
 import { Button } from '../../components/Button';
-import { ComingSoon } from '../../components/ComingSoon';
 import { IconButton, Page } from '../../components/Page';
 import { ConfirmSheet } from '../../components/Sheet';
 import { db } from '../../db/db';
 import { EQUIPMENT_LABELS } from '../../domain/equipment';
 import { MUSCLE_LABELS, type MuscleGroup } from '../../domain/muscles';
+import { ExerciseStats } from './ExerciseStats';
 import { exercisePath, exerciseUsage } from './useExercises';
 
-export function ExerciseDetailPage() {
+export default function ExerciseDetailPage() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
+  const goBack = useBack('/exercises');
   const exercise = useLiveQuery(async () => (await db.exercises.get(id)) ?? null, [id]);
   const usage = useLiveQuery(() => exerciseUsage(id), [id]);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -29,7 +31,7 @@ export function ExerciseDetailPage() {
 
   const remove = async () => {
     await db.exercises.delete(exercise.id);
-    navigate(-1);
+    goBack();
   };
 
   return (
@@ -54,7 +56,14 @@ export function ExerciseDetailPage() {
         <MuscleList title="Sekundär" muscles={exercise.secondary} />
       </section>
 
-      <ComingSoon stage={4}>Verlauf, Rekorde und Graphen dieser Übung</ComingSoon>
+      {exercise.note && (
+        <section className="mt-3 rounded-2xl bg-zinc-900 p-4">
+          <h3 className="text-sm font-medium text-zinc-400">Notiz</h3>
+          <p className="mt-1 whitespace-pre-wrap">{exercise.note}</p>
+        </section>
+      )}
+
+      <ExerciseStats exerciseId={exercise.id} />
 
       {exercise.custom && (
         <div className="mt-8">

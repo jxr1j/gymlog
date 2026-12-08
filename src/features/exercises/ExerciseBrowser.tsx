@@ -1,4 +1,4 @@
-import { ChevronDown, Search, X } from 'lucide-react';
+import { Check, ChevronDown, Search, X } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Sheet, SheetOption } from '../../components/Sheet';
 import type { Exercise } from '../../db/types';
@@ -106,11 +106,14 @@ export function ExerciseResults({
   query,
   onSelect,
   emptyAction,
+  selectedIds,
 }: {
   exercises: Exercise[] | undefined;
   query: ExerciseQuery;
   onSelect: (ex: Exercise) => void;
   emptyAction?: ReactNode;
+  /** shows check marks (multi-select pickers) */
+  selectedIds?: string[];
 }) {
   const results = useMemo(() => (exercises ? filterExercises(exercises, query) : undefined), [exercises, query]);
   if (!results) return <p className="py-8 text-center text-zinc-500">Lade Übungen …</p>;
@@ -126,17 +129,36 @@ export function ExerciseResults({
     <>
       <p className="px-1 pb-1 text-sm text-zinc-500">{results.length === 1 ? '1 Übung' : `${results.length} Übungen`}</p>
       <ul className="divide-y divide-zinc-800/70">
-        {results.map((ex) => (
-          <li key={ex.id}>
-            <button type="button" onClick={() => onSelect(ex)} className="flex min-h-16 w-full flex-col justify-center px-1 py-2 text-left active:bg-zinc-900">
-              <span className="flex items-center gap-2 font-medium text-zinc-100">
-                <span className="min-w-0">{ex.name}</span>
-                {ex.custom && <span className="shrink-0 rounded bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-400">Eigene</span>}
-              </span>
-              <span className="text-sm text-zinc-400">{exerciseSubtitle(ex)}</span>
-            </button>
-          </li>
-        ))}
+        {results.map((ex) => {
+          const selected = selectedIds?.includes(ex.id) ?? false;
+          return (
+            <li key={ex.id}>
+              <button
+                type="button"
+                onClick={() => onSelect(ex)}
+                aria-pressed={selectedIds ? selected : undefined}
+                className={`flex min-h-16 w-full items-center gap-3 px-1 py-2 text-left active:bg-zinc-900 ${selected ? 'bg-accent/10' : ''}`}
+              >
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="flex items-center gap-2 font-medium text-zinc-100">
+                    <span className="min-w-0">{ex.name}</span>
+                    {ex.custom && <span className="shrink-0 rounded bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-400">Eigene</span>}
+                  </span>
+                  <span className="text-sm text-zinc-400">{exerciseSubtitle(ex)}</span>
+                </span>
+                {selectedIds && (
+                  <span
+                    className={`flex size-7 shrink-0 items-center justify-center rounded-full border ${
+                      selected ? 'border-accent bg-accent text-white' : 'border-zinc-600'
+                    }`}
+                  >
+                    {selected && <Check size={16} />}
+                  </span>
+                )}
+              </button>
+            </li>
+          );
+        })}
       </ul>
     </>
   );

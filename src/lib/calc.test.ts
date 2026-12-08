@@ -10,6 +10,7 @@ import {
   isCountable,
   muscleWeekly,
   muscleWeights,
+  prCountsByWorkout,
   setVolume,
   strengthIndex,
   trend,
@@ -196,6 +197,33 @@ describe('personal records', () => {
     const w = workout('now', MON + 3 * DAY, [['bench', [set(107.5, 1)]], ['curl', [set(30, 10)]]]);
     const prs = workoutPrs(w, [...history, w]);
     expect(prs.size).toBe(1);
+  });
+});
+
+describe('first session baseline', () => {
+  it('flags nothing in the first session, even a heavier later set', () => {
+    const first = workout('a', MON, [['bench', [set(80, 8), set(82.5, 6)]], ['bench', [set(85, 5)]]]);
+    expect(workoutPrs(first, [first]).size).toBe(0);
+    expect(prCountsByWorkout([first]).get('a')).toBe(0);
+  });
+
+  it('compares with earlier sets of the same session once history exists', () => {
+    const ws = [workout('a', MON, [['bench', [set(80, 8)]]]), workout('b', MON + DAY, [['bench', [set(82.5, 6), set(85, 5)]]])];
+    expect(workoutPrs(ws[1], ws).size).toBe(2);
+    expect(prCountsByWorkout(ws).get('b')).toBe(2);
+  });
+});
+
+describe('prCountsByWorkout', () => {
+  it('matches workoutPrs for every workout in one chronological pass', () => {
+    const ws = [
+      workout('c', MON + 2 * DAY, [['bench', [set(105, 3)]], ['curl', [set(20, 12)]]]),
+      workout('a', MON, [['bench', [set(100, 5)]], ['curl', [set(20, 10)]]]),
+      workout('b', MON + DAY, [['bench', [set(100, 6)]]]),
+    ];
+    const counts = prCountsByWorkout(ws);
+    for (const w of ws) expect(counts.get(w.id)).toBe(workoutPrs(w, ws).size);
+    expect([counts.get('a'), counts.get('b'), counts.get('c')]).toEqual([0, 1, 2]);
   });
 });
 

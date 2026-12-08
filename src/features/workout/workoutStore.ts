@@ -1,9 +1,10 @@
 import { newId, type GymDB } from '../../db/db';
-import type { Workout } from '../../db/types';
+import type { Routine, Workout } from '../../db/types';
 import { normalizeSupersets } from '../routines/supersets';
 import { advanceAfterWorkout } from '../split/rotation';
 import { getSplit, saveSplit } from '../split/splitStore';
-import { uniqueExerciseIds } from './createWorkout';
+import { createEmptyWorkout, createWorkoutFromRoutine, uniqueExerciseIds } from './createWorkout';
+import { prefillSets, previousSets } from './workoutEdit';
 
 export class NoCompletedSetsError extends Error {
   constructor() {
@@ -47,14 +48,31 @@ export async function finishWorkout(database: GymDB, id: string, now: number): P
   return database.transaction('rw', database.workouts, database.kv, async () => {
     const workout = await database.workouts.get(id);
     if (!workout || workout.status !== 'active') throw new Error('No active workout');
-    const exercises = normalizeSupersets(
-      workout.exercises.map((e) => ({ ...e, sets: e.sets.filter((s) => s.done) })).filter((e) => e.sets.length > 0),
-      newId,
-    );
-    if (exercises.length === 0) throw new NoCompletedSetsError();
-    const done: Workout = { ...workout, exercises, exerciseIds: uniqueExerciseIds(exercises), status: 'done', endedAt: now };
+    const pruned = completedOnly(workout);
+    if (pruned.exercises.length === 0) throw new NoCompletedSetsError();
+    const done: Workout = { ...pruned, status: 'done', endedAt: now };
     await database.workouts.put(done);
     if (workout.routineId) await saveSplit(database, advanceAfterWorkout(await getSplit(database), workout.routineId));
     return done;
   });
+}
+
+/** Builds a workout from a routine (or an empty one), prefilled with last time's values, and starts it. */
+export async function launchWorkout(database: GymDB, routine: Routine | undefined, now = Date.now()): Promise<Workout> {
+  const base = routine ? createWorkoutFromRoutine(routine, now, newId) : createEmptyWorkout(now, newId);
+  const history = base.exerciseIds.length ? await database.workouts.where('exerciseIds').anyOf(base.exerciseIds).toArray() : [];
+  const workout = {
+    ...base,
+    exercises: base.exercises.map((we) => ({ ...we, sets: prefillSets(we.sets, previousSets(history, we.exerciseId, now)) })),
+  };
+  return startWorkout(database, workout);
+}
+
+/** Sets that were checked off; exercises without such sets are dropped. */
+export function completedOnly(workout: Workout): Workout {
+  const exercises = normalizeSupersets(
+    workout.exercises.map((e) => ({ ...e, sets: e.sets.filter((s) => s.done) })).filter((e) => e.sets.length > 0),
+    newId,
+  );
+  return { ...workout, exercises, exerciseIds: uniqueExerciseIds(exercises) };
 }

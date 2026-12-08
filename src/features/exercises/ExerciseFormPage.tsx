@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
+import { useBack } from '../../hooks/useBack';
 import { Button } from '../../components/Button';
 import { Chip } from '../../components/Chip';
 import { Page } from '../../components/Page';
@@ -33,6 +34,7 @@ function toggle<T>(list: T[], item: T): T[] {
 
 function ExerciseForm({ existing, initialName }: { existing?: Exercise; initialName: string }) {
   const navigate = useNavigate();
+  const goBack = useBack('/exercises');
   const all = useExercises();
   const [name, setName] = useState(existing?.name ?? initialName);
   const [equipment, setEquipment] = useState<Equipment | undefined>(existing?.equipment);
@@ -59,7 +61,7 @@ function ExerciseForm({ existing, initialName }: { existing?: Exercise; initialN
     };
     if (existing) {
       await db.exercises.update(existing.id, existing.custom ? fields : { ...fields, edited: true });
-      navigate(-1);
+      goBack();
     } else {
       const created: Exercise = { id: `c:${newId()}`, ...fields, custom: true };
       await db.exercises.add(created);
