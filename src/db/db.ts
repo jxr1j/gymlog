@@ -10,7 +10,7 @@ export class GymDB extends Dexie {
   constructor(name = 'gymlog') {
     super(name);
     this.version(1).stores({
-      exercises: 'id, name, equipment, *primary, custom',
+      exercises: 'id, name, equipment, *primary',
       routines: 'id, name, updatedAt',
       workouts: 'id, startedAt, status, routineId, *exerciseIds',
       kv: 'key',

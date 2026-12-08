@@ -52,7 +52,7 @@ Satz braucht, oder Zahlen, die nicht nachvollziehbar sind.
 
 | Tabelle | Schlüssel/Indizes | Inhalt |
 |---|---|---|
-| `exercises` | `id, name, equipment, *primary, custom` | `Exercise` |
+| `exercises` | `id, name, equipment, *primary` | `Exercise` |
 | `routines` | `id, name, updatedAt` | `Routine` |
 | `workouts` | `id, startedAt, status, routineId, *exerciseIds` | `Workout` |
 | `kv` | `key` | Einstellungen, Split, Timer, Seed-Version |
