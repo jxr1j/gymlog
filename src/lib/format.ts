@@ -28,6 +28,12 @@ export function formatNumber(n: number, decimals = 0): string {
   return f.format(n).replace(/['’]/g, '’').replace('.', ',');
 }
 
+/** +0,28 / −0,5 / ±0 (kg, two decimals). */
+export function signedKg(v: number): string {
+  const r = Math.round(v * 100) / 100;
+  return `${r > 0 ? '+' : r < 0 ? '−' : '±'}${formatNumber(Math.abs(r), 2)}`;
+}
+
 export function formatWeight(kg: number | null | undefined): string {
   if (kg === null || kg === undefined) return '';
   return String(Math.round(kg * 100) / 100).replace('.', ',');

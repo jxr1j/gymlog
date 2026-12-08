@@ -10,7 +10,7 @@ import { Toggle } from '../components/Toggle';
 import { db } from '../db/db';
 import { loadSeed } from '../db/init';
 import { parseBackup, restoreBackup, type Backup } from '../features/backup/backup';
-import { exportBackupFile, exportCsvFile } from '../features/backup/backupActions';
+import { exportBackupFile, exportCsvFile, exportNutritionCsvFile } from '../features/backup/backupActions';
 import { updateSettings, useSettings } from '../features/settings/settingsStore';
 import { REST_OPTIONS } from '../features/workout/WorkoutSheets';
 import { playAlarm, unlockAudio } from '../lib/alarm';
@@ -33,6 +33,8 @@ export function SettingsPage() {
     custom: await db.exercises.filter((e) => e.custom).count(),
     routines: await db.routines.count(),
     workouts: await db.workouts.where('status').equals('done').count(),
+    foods: await db.foods.count(),
+    weights: await db.weights.count(),
   }));
   const [persisted, setPersisted] = useState<boolean | null>(null);
   useEffect(() => {
@@ -71,7 +73,12 @@ export function SettingsPage() {
     setPending(null);
     void run(async () => {
       await restoreBackup(db, backup, await loadSeed());
-      return `Sicherung wiederhergestellt: ${plural(backup.workouts.length, 'Workout', 'Workouts')}, ${plural(backup.routines.length, 'Routine', 'Routinen')}.`;
+      const n = backup.nutrition;
+      return `Sicherung wiederhergestellt: ${[
+        plural(backup.workouts.length, 'Workout', 'Workouts'),
+        plural(backup.routines.length, 'Routine', 'Routinen'),
+        ...(n ? [plural(n.foods.length, 'Lebensmittel', 'Lebensmittel'), plural(n.weights.length, 'Gewichtseintrag', 'Gewichtseinträge')] : []),
+      ].join(', ')}.`;
     });
   };
 
@@ -127,8 +134,12 @@ export function SettingsPage() {
           return r === 'cancelled' ? null : 'Sicherung erstellt.';
         })} />
         <ActionRow icon={<Upload size={20} />} label="Sicherung importieren" disabled={busy} onClick={() => fileInput.current?.click()} />
-        <ActionRow icon={<FileSpreadsheet size={20} />} label="Verlauf als CSV exportieren" disabled={busy} onClick={() => run(async () => {
+        <ActionRow icon={<FileSpreadsheet size={20} />} label="Training als CSV exportieren" disabled={busy} onClick={() => run(async () => {
           const r = await exportCsvFile();
+          return r === 'cancelled' ? null : 'CSV erstellt.';
+        })} />
+        <ActionRow icon={<FileSpreadsheet size={20} />} label="Ernährung & Gewicht als CSV" disabled={busy} onClick={() => run(async () => {
+          const r = await exportNutritionCsvFile();
           return r === 'cancelled' ? null : 'CSV erstellt.';
         })} />
         <p className="px-4 py-3 text-sm text-zinc-400">
@@ -147,6 +158,8 @@ export function SettingsPage() {
         <Row label="Abgeschlossene Workouts"><span className="text-zinc-400">{counts?.workouts ?? '…'}</span></Row>
         <Row label="Routinen"><span className="text-zinc-400">{counts?.routines ?? '…'}</span></Row>
         <Row label="Übungen"><span className="text-zinc-400">{counts ? `${counts.exercises} (${counts.custom} eigene)` : '…'}</span></Row>
+        <Row label="Lebensmittel"><span className="text-zinc-400">{counts?.foods ?? '…'}</span></Row>
+        <Row label="Gewichtseinträge"><span className="text-zinc-400">{counts?.weights ?? '…'}</span></Row>
         <Row label="Dauerhafter Speicher">
           <span className="text-zinc-400">{persisted === null ? 'unbekannt' : persisted ? 'aktiv' : 'nicht gewährt'}</span>
         </Row>
@@ -182,17 +195,33 @@ export function SettingsPage() {
       <ConfirmSheet
         open={pending !== null}
         title="Sicherung wiederherstellen?"
-        message={
-          pending
-            ? `Alle aktuellen Daten werden ersetzt durch die Sicherung vom ${formatDate(pending.exportedAt)}: ${plural(pending.workouts.length, 'Workout', 'Workouts')}, ${plural(pending.routines.length, 'Routine', 'Routinen')}, ${plural(pending.exercises.filter((e) => e.custom).length, 'eigene Übung', 'eigene Übungen')}.`
-            : ''
-        }
+        message={pending ? restoreMessage(pending) : ''}
         confirmLabel="Daten ersetzen"
         onConfirm={() => pending && restore(pending)}
         onClose={() => setPending(null)}
       />
     </Page>
   );
+}
+
+/** What an import will replace; old backups leave nutrition and body weight alone. */
+export function restoreMessage(b: Backup): string {
+  const training = [
+    plural(b.workouts.length, 'Workout', 'Workouts'),
+    plural(b.routines.length, 'Routine', 'Routinen'),
+    plural(b.exercises.filter((e) => e.custom).length, 'eigene Übung', 'eigene Übungen'),
+  ];
+  const from = `die Sicherung vom ${formatDate(b.exportedAt)}`;
+  if (!b.nutrition)
+    return `Die Trainingsdaten werden ersetzt durch ${from}: ${training.join(', ')}. Diese ältere Sicherung enthält keine Ernährungs- und Gewichtsdaten; deine aktuellen bleiben erhalten.`;
+  const n = b.nutrition;
+  const days = new Set(n.foodEntries.map((e) => e.date)).size;
+  return `Alle aktuellen Daten werden ersetzt durch ${from}: ${[
+    ...training,
+    plural(n.foods.length, 'Lebensmittel', 'Lebensmittel'),
+    plural(days, 'Ernährungstag', 'Ernährungstage'),
+    plural(n.weights.length, 'Gewichtseintrag', 'Gewichtseinträge'),
+  ].join(', ')}.`;
 }
 
 function Section({ title, children }: { title: string; children: ReactNode }) {

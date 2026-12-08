@@ -7,7 +7,7 @@ import { Page } from '../../components/Page';
 import { Segmented } from '../../components/Segmented';
 import type { GoalType } from '../../db/types';
 import { dayKey, dayStart } from '../../lib/days';
-import { formatDate, formatNumber, formatShortDate } from '../../lib/format';
+import { formatDate, formatNumber, formatShortDate, signedKg } from '../../lib/format';
 import { GOAL_LABELS } from '../../lib/nutrition';
 import { isPeriod, PERIODS, periodStart, type Period } from '../../lib/period';
 import { currentWeight, rateStatus, recommendedRate, trendSeries, weeklyChange } from '../../lib/weight';
@@ -17,7 +17,6 @@ import { WeightSheet } from './WeightSheet';
 import { useWeights } from './weightStore';
 
 const kg1 = (v: number) => formatNumber(Math.round(v * 10) / 10, 1);
-const signedKg = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : '±'}${formatNumber(Math.abs(Math.round(v * 100) / 100), 2)}`;
 
 function statusText(goal: GoalType, status: 'below' | 'within' | 'above'): string {
   if (status === 'within') return 'Im empfohlenen Bereich';

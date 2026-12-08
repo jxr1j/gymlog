@@ -1,8 +1,9 @@
 # GymLog
 
 Schlankes Trainingslog fürs Smartphone: Routinen, Split-Rotation, Live-Workout mit
-Vorher-Werten, Rekorde und Fortschritt pro Muskelgruppe. Alle Daten bleiben lokal im
-Browser (IndexedDB) – kein Konto, kein Server, voll offline.
+Vorher-Werten, Rekorde und Fortschritt pro Muskelgruppe – dazu Kalorien und Makros mit
+Barcode-Scanner und Körpergewicht mit Trend. Alle Daten bleiben lokal im Browser
+(IndexedDB) – kein Konto, kein Server, voll offline.
 
 **App:** https://jxr1j.github.io/gymlog/
 
@@ -27,7 +28,23 @@ wenn die letzte Sicherung über 14 Tage her ist.
 - **Verlauf:** Liste und Kalender, Workouts nachträglich bearbeiten oder löschen.
 - **Fortschritt:** pro Muskelgruppe harte Sätze, Volumen oder Kraftindex pro Woche mit Trend;
   pro Übung Gewicht, 1RM und Volumen über Zeit, Rekorde und Historie.
-- **Daten:** Sicherung als JSON (Export/Import), Verlauf als CSV.
+- **Ernährung:** Tagesansicht mit kcal, Protein, KH und Fett gegen das Ziel, vier
+  Mahlzeiten, eigene Lebensmittel (pro 100 g, Portionen wie „1 Scoop = 30 g“),
+  Zuletzt/Häufig/Favoriten, Standardmahlzeiten, Mahlzeit von gestern wiederholen oder
+  von einem anderen Tag kopieren, „Tag vollständig erfasst“.
+- **Barcode-Scanner:** bekannte Produkte offline, neue über Open Food Facts (es wird nur
+  der Barcode übertragen); Werte vor dem Speichern prüfen und ergänzen.
+- **Ziele:** Grundumsatz (Mifflin-St Jeor) × Aktivität, Ziel Aufbau/Halten/Definieren,
+  Makros aus g/kg Protein und Fettanteil, nie unter dem Grundumsatz; alles manuell
+  überschreibbar. Optional adaptiver Bedarf aus Essen und Gewichtsverlauf
+  (ab 14 vollständigen Tagen und 10 Wägungen in 28 Tagen).
+- **Körpergewicht:** tägliche Messung, Graph mit Ø 7 Tage, Veränderung pro Woche mit
+  Empfehlung fürs Ziel (Fortschritt → Körper).
+- **Daten:** Sicherung als JSON (Export/Import, ältere Sicherungen ohne Ernährung lassen
+  diese unangetastet), Training als CSV, Ernährung & Gewicht als CSV.
+
+Erste Schritte Ernährung: Einstellungen → „Profil & Ziele“ (Grösse, Geburtsdatum,
+Geschlecht, Aktivität, Gewicht). Für den Scanner fragt der Browser einmal nach der Kamera.
 
 Hinweis iPhone: Der Pausen-Ton kommt nur, solange GymLog geöffnet ist (iOS stoppt Web-Apps
 im Hintergrund); Vibration unterstützt Safari nicht. Während eines Workouts bleibt der

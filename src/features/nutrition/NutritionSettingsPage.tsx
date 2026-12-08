@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Button } from '../../components/Button';
 import { NumberField } from '../../components/NumberField';
+import { ProgressBar } from '../../components/ProgressBar';
 import { Page } from '../../components/Page';
 import { Segmented } from '../../components/Segmented';
 import { Sheet } from '../../components/Sheet';
@@ -10,8 +11,9 @@ import { Stepper } from '../../components/Stepper';
 import { db } from '../../db/db';
 import type { GoalType, NutritionGoals } from '../../db/types';
 import { dayKey, dayStart } from '../../lib/days';
-import { formatDate, formatNumber, formatWeight } from '../../lib/format';
-import { ACTIVITY_LEVELS, ageOn, GOAL_LABELS, plausibleBirthDate } from '../../lib/nutrition';
+import { formatDate, formatNumber, formatWeight, signedKg } from '../../lib/format';
+import { ADAPTIVE, type AdaptiveResult } from '../../lib/adaptive';
+import { ACTIVITY_LEVELS, ageOn, GOAL_LABELS, plausibleBirthDate, type Targets } from '../../lib/nutrition';
 import { currentWeight } from '../../lib/weight';
 import { WeightSheet } from '../body/WeightSheet';
 import { useWeights } from '../body/weightStore';
@@ -131,6 +133,10 @@ export default function NutritionSettingsPage() {
         </Link>
       </Section>
 
+      {targets && state.status === 'ready' && (
+        <NeedSection targets={targets} adaptive={state.adaptive} goals={goals} factor={ACTIVITY_LEVELS.find((l) => l.id === profile.activity)?.factor ?? 0} />
+      )}
+
       <Section title="Ziel">
         <div className="space-y-3 px-4 py-3">
           <Segmented label="Ziel" options={GOALS} value={goals.goal} onChange={(goal) => updateGoals(db, { goal })} />
@@ -189,16 +195,15 @@ export default function NutritionSettingsPage() {
           </p>
         ) : (
           <>
-            <Row label="Grundumsatz" hint="Mifflin-St Jeor">
-              <span className="text-zinc-300 tabular-nums">{formatNumber(targets.bmr)} kcal</span>
-            </Row>
-            <Row label="Gesamtbedarf" hint={`Grundumsatz × ${formatNumber(ACTIVITY_LEVELS.find((l) => l.id === profile.activity)?.factor ?? 0, 3)}`}>
-              <span className="text-zinc-300 tabular-nums">{formatNumber(targets.formulaNeed)} kcal</span>
-            </Row>
             {TARGET_ROWS.map((r) => {
               const manual = goals.overrides[r.key] !== undefined;
               return (
-                <Row key={r.key} label={r.label} hint={manual ? 'manuell' : 'berechnet'} onClick={() => setEditing(r.key)}>
+                <Row
+                  key={r.key}
+                  label={r.label}
+                  hint={manual ? 'manuell' : r.key === 'kcal' ? `${targets.needSource === 'adaptive' ? 'adaptiver' : 'berechneter'} Bedarf ${signed(delta)}` : 'berechnet'}
+                  onClick={() => setEditing(r.key)}
+                >
                   <span className="font-semibold tabular-nums">
                     {formatNumber(targets[r.key])} {r.unit}
                   </span>
@@ -233,6 +238,65 @@ export default function NutritionSettingsPage() {
         />
       )}
     </Page>
+  );
+}
+
+const NEED_SOURCES: { id: NutritionGoals['needSource']; label: string }[] = [
+  { id: 'formula', label: 'Formel' },
+  { id: 'adaptive', label: 'Adaptiv' },
+];
+
+/** Formula vs. adaptive need side by side; the user picks which one drives the target. */
+function NeedSection({ targets, adaptive, goals, factor }: { targets: Targets; adaptive: AdaptiveResult; goals: NutritionGoals; factor: number }) {
+  const ready = adaptive.status === 'ready';
+  const diff = ready ? adaptive.need - targets.formulaNeed : 0;
+  return (
+    <Section title="Bedarf">
+      <Row label="Grundumsatz" hint="Mifflin-St Jeor">
+        <span className="text-zinc-300 tabular-nums">{formatNumber(targets.bmr)} kcal</span>
+      </Row>
+      <Row label="Formel" hint={`Grundumsatz × ${formatNumber(factor, 3)} (Aktivität)`}>
+        <span className={`tabular-nums ${targets.needSource === 'formula' ? 'font-semibold' : 'text-zinc-300'}`}>{formatNumber(targets.formulaNeed)} kcal</span>
+      </Row>
+      <Row
+        label="Adaptiv"
+        hint={
+          ready
+            ? `aus ${adaptive.completeDays} vollständigen Tagen und ${adaptive.weighIns} Wägungen`
+            : `Noch ${adaptive.daysToGo === 1 ? '1 Tag' : `${adaptive.daysToGo} Tage`} bis zur ersten Schätzung`
+        }
+      >
+        <span className={`tabular-nums ${targets.needSource === 'adaptive' ? 'font-semibold' : 'text-zinc-300'}`}>
+          {ready ? `${formatNumber(adaptive.need)} kcal` : '–'}
+        </span>
+      </Row>
+      <div className="space-y-3 px-4 py-3">
+        {ready ? (
+          <p className="text-sm text-zinc-400">
+            In den letzten {ADAPTIVE.windowDays} Tagen hast du im Schnitt {formatNumber(adaptive.avgIntake)} kcal gegessen, dein Trendgewicht hat sich um{' '}
+            {signedKg(adaptive.weeklyChange)} kg pro Woche verändert. Ein Kilo Körpermasse entspricht etwa {formatNumber(ADAPTIVE.kcalPerKg)} kcal, also liegt dein
+            tatsächlicher Bedarf bei rund {formatNumber(adaptive.need)} kcal ({diff >= 0 ? '+' : '−'}
+            {formatNumber(Math.abs(diff))} kcal gegenüber der Formel). Geglättet über die letzten {ADAPTIVE.smoothDays} Tage.
+          </p>
+        ) : (
+          <>
+            <p className="text-sm text-zinc-400">
+              Der adaptive Bedarf rechnet aus deinem Essen und deinem Gewichtsverlauf, wie viel du tatsächlich verbrauchst. Er braucht in den letzten{' '}
+              {ADAPTIVE.windowDays} Tagen mindestens {ADAPTIVE.minCompleteDays} als vollständig markierte Tage und {ADAPTIVE.minWeighIns} Wägungen.
+            </p>
+            <div className="space-y-2">
+              <ProgressBar label="Vollständige Tage" value={Math.min(adaptive.completeDays, ADAPTIVE.minCompleteDays)} target={ADAPTIVE.minCompleteDays} unit="" />
+              <ProgressBar label="Wägungen" value={Math.min(adaptive.weighIns, ADAPTIVE.minWeighIns)} target={ADAPTIVE.minWeighIns} unit="" />
+            </div>
+          </>
+        )}
+        <p className="pt-1 text-sm text-zinc-300">Kalorienziel basiert auf</p>
+        <Segmented label="Kalorienziel basiert auf" options={NEED_SOURCES} value={goals.needSource} onChange={(needSource) => updateGoals(db, { needSource })} />
+        {goals.needSource === 'adaptive' && !ready && (
+          <p className="text-sm text-amber-200">Bis zur ersten Schätzung wird der Formelwert verwendet.</p>
+        )}
+      </div>
+    </Section>
   );
 }
 

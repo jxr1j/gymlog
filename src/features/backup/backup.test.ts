@@ -1,8 +1,8 @@
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { GymDB, getKv, setKv } from '../../db/db';
-import type { Exercise, Routine, SeedExercise, Workout } from '../../db/types';
-import { createBackup, parseBackup, restoreBackup, workoutsToCsv, BACKUP_FORMAT } from './backup';
+import { DEFAULT_GOALS, type Exercise, type Food, type FoodEntry, type MealTemplate, type Routine, type SeedExercise, type WeightEntry, type Workout } from '../../db/types';
+import { createBackup, nutritionToCsv, parseBackup, restoreBackup, workoutsToCsv, BACKUP_FORMAT } from './backup';
 
 const seed: SeedExercise[] = [
   { id: 'fedb:bench', name: 'Bench Press (Barbell)', equipment: 'barbell', primary: ['chest'], secondary: ['triceps', 'frontDelts'] },
@@ -148,5 +148,162 @@ describe('workoutsToCsv', () => {
   it('skips active workouts', () => {
     const csv = workoutsToCsv([workout('a', 1, { status: 'active' })], new Map());
     expect(csv.slice(1).split('\r\n')).toHaveLength(1);
+  });
+});
+
+// ---------- Nutrition and body weight (format 2) ----------
+
+const oats: Food = {
+  id: 'f1',
+  name: 'Haferflocken',
+  brand: 'Migros',
+  barcode: '7613035676497',
+  per100: { kcal: 370, protein: 13, carbs: 59, fat: 7 },
+  portions: [{ id: 'p1', label: 'Schale', grams: 60 }],
+  favorite: true,
+  createdAt: 1,
+};
+const entry = (id: string, date: string, grams: number, extra: Partial<FoodEntry> = {}): FoodEntry => ({
+  id,
+  date,
+  meal: 'breakfast',
+  foodId: 'f1',
+  name: 'Haferflocken',
+  brand: 'Migros',
+  per100: oats.per100,
+  grams,
+  createdAt: 2,
+  ...extra,
+});
+const template: MealTemplate = { id: 't1', name: 'Zmorge', items: [{ foodId: 'f1', grams: 120, portion: { label: 'Schale', grams: 60, count: 2 } }], createdAt: 3 };
+const weight = (date: string, kg: number): WeightEntry => ({ date, kg, updatedAt: 4 });
+const profile = { heightCm: 180, birthDate: '1996-06-01', sex: 'male', activity: 'moderate' } as const;
+
+async function addNutrition(database: GymDB) {
+  await setKv(database, 'profile', profile);
+  await setKv(database, 'nutritionGoals', { ...DEFAULT_GOALS, goal: 'bulk', needSource: 'adaptive', overrides: { protein: 170 } });
+  await database.foods.put(oats);
+  await database.mealTemplates.put(template);
+  await database.foodEntries.bulkPut([entry('e1', '2026-12-01', 80), entry('e2', '2026-12-01', 60, { meal: 'snack', portion: { label: 'Schale', grams: 60, count: 1 } }), entry('e3', '2026-12-02', 100)]);
+  await database.days.bulkPut([{ date: '2026-12-01', complete: true }, { date: '2026-12-02', complete: false }]);
+  await database.weights.bulkPut([weight('2026-12-01', 80), weight('2026-12-02', 80.6), weight('2026-12-04', 80.2)]);
+}
+
+const tables = async (database: GymDB) => ({
+  foods: await database.foods.toArray(),
+  mealTemplates: await database.mealTemplates.toArray(),
+  foodEntries: await database.foodEntries.orderBy('id').toArray(),
+  days: await database.days.toArray(),
+  weights: await database.weights.toArray(),
+  profile: await getKv(database, 'profile'),
+  goals: await getKv(database, 'nutritionGoals'),
+});
+
+describe('backup format 2', () => {
+  it('exports profile, goals, foods, templates, entries, days and weights', async () => {
+    await addNutrition(db);
+    const b = await createBackup(db, 1000);
+    expect(BACKUP_FORMAT).toBe(2);
+    expect(b.nutrition?.profile).toEqual(profile);
+    expect(b.nutrition?.goals).toMatchObject({ goal: 'bulk', needSource: 'adaptive', overrides: { protein: 170 } });
+    expect(b.nutrition?.foods).toEqual([oats]);
+    expect(b.nutrition?.mealTemplates).toEqual([template]);
+    expect(b.nutrition?.foodEntries.map((e) => e.id)).toEqual(['e1', 'e2', 'e3']);
+    expect(b.nutrition?.days).toHaveLength(2);
+    expect(b.nutrition?.weights.map((w) => w.kg)).toEqual([80, 80.6, 80.2]);
+  });
+
+  it('restores everything exactly and drops data added after the backup', async () => {
+    await addNutrition(db);
+    const before = await tables(db);
+    const b = parseBackup(JSON.stringify(await createBackup(db, 1000)));
+
+    await db.foods.put({ ...oats, id: 'f-later', name: 'Später' });
+    await db.foodEntries.clear();
+    await db.weights.put(weight('2026-12-07', 90));
+    await setKv(db, 'profile', { ...profile, heightCm: 150 });
+
+    await restoreBackup(db, b, seed);
+    expect(await tables(db)).toEqual(before);
+    expect((await db.workouts.toArray()).map((w) => w.id).sort()).toEqual(['w1', 'w2']);
+  });
+
+  it('keeps nutrition, weight and profile when importing an old training-only backup', async () => {
+    const old = { ...(await createBackup(db, 1000)), format: 1 } as Record<string, unknown>;
+    delete old.nutrition;
+    await addNutrition(db);
+    const before = await tables(db);
+    await db.workouts.clear();
+
+    const parsed = parseBackup(JSON.stringify(old));
+    expect(parsed.nutrition).toBeUndefined();
+    await restoreBackup(db, parsed, seed);
+
+    expect(await tables(db)).toEqual(before);
+    expect(await db.workouts.count()).toBe(2);
+    expect((await getKv<{ weightStep: number }>(db, 'settings'))?.weightStep).toBe(1.25);
+  });
+
+  it('ignores nutrition fields in a format 1 file', () => {
+    const parsed = parseBackup(JSON.stringify({ app: 'gymlog', format: 1, nutrition: { foods: [{ bad: true }] } }));
+    expect(parsed.nutrition).toBeUndefined();
+  });
+
+  it('rejects broken nutrition data with a German message', () => {
+    const base = { app: 'gymlog', format: 2, exercises: [], routines: [], workouts: [] };
+    const bad = (nutrition: unknown) => () => parseBackup(JSON.stringify({ ...base, nutrition }));
+    expect(bad({ foods: [{ ...oats, per100: { kcal: 'viel' } }] })).toThrow('Lebensmittel 1 ist ungültig');
+    expect(bad({ foodEntries: [entry('e1', '2026-12-01', 80), entry('e2', '1.12.2026', 80)] })).toThrow('Eintrag 2 ist ungültig');
+    expect(bad({ foodEntries: [entry('e1', '2026-12-01', 80, { meal: 'brunch' as never })] })).toThrow('Eintrag 1');
+    expect(bad({ weights: [weight('2026-12-01', -3)] })).toThrow('Gewicht 1');
+    expect(bad({ days: [{ date: '2026-12-01', complete: 'yes' }] })).toThrow('Tag 1');
+    expect(bad({ mealTemplates: [{ id: 't', name: 'x', items: [{ grams: 5 }] }] })).toThrow('Standardmahlzeit 1');
+    expect(bad({ foods: 'nope' })).toThrow('beschädigt (Lebensmittel)');
+  });
+
+  it('cleans profile and goals instead of failing', () => {
+    const parsed = parseBackup(
+      JSON.stringify({
+        app: 'gymlog',
+        format: 2,
+        nutrition: {
+          profile: { heightCm: 20, birthDate: '1990-02-03', sex: 'other', activity: 'very' },
+          goals: { goal: 'cut', proteinPerKg: 5, fatPercent: 10, deltas: { cut: -3000, bulk: 'x' }, overrides: { kcal: 2400, fat: -1 }, needSource: 'magic' },
+          foods: [{ id: 'f', name: 'Apfel', per100: { kcal: 52, protein: 0.3, carbs: 14, fat: 0.2 } }],
+        },
+      }),
+    );
+    expect(parsed.nutrition?.profile).toEqual({ birthDate: '1990-02-03', activity: 'very' });
+    expect(parsed.nutrition?.goals).toEqual({
+      goal: 'cut',
+      deltas: { bulk: 300, maintain: 0, cut: -1500 },
+      proteinPerKg: 2.4,
+      fatPercent: 20,
+      needSource: 'formula',
+      overrides: { kcal: 2400 },
+    });
+    expect(parsed.nutrition?.foods[0]).toMatchObject({ portions: [], favorite: false, createdAt: 0 });
+    expect(parsed.nutrition?.foodEntries).toEqual([]);
+  });
+});
+
+describe('nutritionToCsv', () => {
+  it('writes one row per day with totals, completeness and weight', () => {
+    const csv = nutritionToCsv(
+      [entry('e1', '2026-12-01', 80), entry('e2', '2026-12-01', 60), entry('e3', '2026-12-03', 100)],
+      [{ date: '2026-12-01', complete: true }],
+      [weight('2026-12-01', 80), weight('2026-12-02', 80.6)],
+    );
+    expect(csv.startsWith('\uFEFF')).toBe(true);
+    expect(csv.slice(1).split('\r\n')).toEqual([
+      'Datum;kcal;Protein (g);KH (g);Fett (g);Vollständig;Gewicht (kg);Trendgewicht (kg)',
+      '2026-12-01;518;18,2;82,6;9,8;ja;80;80',
+      '2026-12-02;;;;;nein;80,6;80,3',
+      '2026-12-03;370;13;59;7;nein;;80,3',
+    ]);
+  });
+
+  it('is just the header without data', () => {
+    expect(nutritionToCsv([], [], []).slice(1)).toBe('Datum;kcal;Protein (g);KH (g);Fett (g);Vollständig;Gewicht (kg);Trendgewicht (kg)');
   });
 });
