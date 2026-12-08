@@ -1,0 +1,3623 @@
+[
+ {
+  "id": "fedb:3_4_Sit-Up",
+  "name": "3/4 Sit-Up",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Ab_Crunch_Machine",
+  "name": "Ab Crunch Machine",
+  "equipment": "machine",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Ab_Roller",
+  "name": "Ab Roller",
+  "equipment": "other",
+  "primary": [
+   "abs"
+  ],
+  "secondary": [
+   "rearDelts"
+  ]
+ },
+ {
+  "id": "fedb:Alternate_Hammer_Curl",
+  "name": "Alternate Hammer Curl",
+  "equipment": "dumbbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Alternate_Heel_Touchers",
+  "name": "Alternate Heel Touchers",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Alternate_Incline_Dumbbell_Curl",
+  "name": "Alternate Incline Dumbbell Curl",
+  "equipment": "dumbbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Alternating_Cable_Shoulder_Press",
+  "name": "Alternating Cable Shoulder Press",
+  "equipment": "cable",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Arnold_Dumbbell_Press",
+  "name": "Arnold Dumbbell Press",
+  "equipment": "dumbbell",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "x:assisted-pull-up-machine",
+  "name": "Assisted Pull-Up (Machine)",
+  "equipment": "machine",
+  "primary": [
+   "lats"
+  ],
+  "secondary": [
+   "biceps",
+   "upperBack"
+  ]
+ },
+ {
+  "id": "fedb:Hyperextensions_Back_Extensions",
+  "name": "Back Extension",
+  "equipment": "bodyweight",
+  "primary": [
+   "lowerBack"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Barbell_Ab_Rollout",
+  "name": "Barbell Ab Rollout",
+  "equipment": "barbell",
+  "primary": [
+   "abs"
+  ],
+  "secondary": [
+   "lowerBack",
+   "rearDelts"
+  ]
+ },
+ {
+  "id": "fedb:Barbell_Ab_Rollout_-_On_Knees",
+  "name": "Barbell Ab Rollout - On Knees",
+  "equipment": "barbell",
+  "primary": [
+   "abs"
+  ],
+  "secondary": [
+   "lowerBack",
+   "rearDelts"
+  ]
+ },
+ {
+  "id": "fedb:Barbell_Curl",
+  "name": "Barbell Curl",
+  "equipment": "barbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Barbell_Curls_Lying_Against_An_Incline",
+  "name": "Barbell Curls Lying Against An Incline",
+  "equipment": "barbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Barbell_Deadlift",
+  "name": "Barbell Deadlift",
+  "equipment": "barbell",
+  "primary": [
+   "glutes",
+   "hamstrings",
+   "lowerBack"
+  ],
+  "secondary": [
+   "quads",
+   "upperBack",
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Barbell_Full_Squat",
+  "name": "Barbell Full Squat",
+  "equipment": "barbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings",
+   "lowerBack"
+  ]
+ },
+ {
+  "id": "fedb:Barbell_Glute_Bridge",
+  "name": "Barbell Glute Bridge",
+  "equipment": "barbell",
+  "primary": [
+   "glutes"
+  ],
+  "secondary": [
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Barbell_Hack_Squat",
+  "name": "Barbell Hack Squat",
+  "equipment": "barbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Barbell_Hip_Thrust",
+  "name": "Barbell Hip Thrust",
+  "equipment": "barbell",
+  "primary": [
+   "glutes"
+  ],
+  "secondary": [
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Barbell_Lunge",
+  "name": "Barbell Lunge",
+  "equipment": "barbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Barbell_Rear_Delt_Row",
+  "name": "Barbell Rear Delt Row",
+  "equipment": "barbell",
+  "primary": [
+   "rearDelts"
+  ],
+  "secondary": [
+   "biceps",
+   "lats",
+   "upperBack"
+  ]
+ },
+ {
+  "id": "fedb:Barbell_Seated_Calf_Raise",
+  "name": "Barbell Seated Calf Raise",
+  "equipment": "barbell",
+  "primary": [
+   "calves"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Barbell_Shoulder_Press",
+  "name": "Barbell Shoulder Press",
+  "equipment": "barbell",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": [
+   "chest",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Barbell_Shrug",
+  "name": "Barbell Shrug",
+  "equipment": "barbell",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Barbell_Shrug_Behind_The_Back",
+  "name": "Barbell Shrug Behind The Back",
+  "equipment": "barbell",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Barbell_Side_Bend",
+  "name": "Barbell Side Bend",
+  "equipment": "barbell",
+  "primary": [
+   "abs"
+  ],
+  "secondary": [
+   "lowerBack"
+  ]
+ },
+ {
+  "id": "fedb:Barbell_Squat",
+  "name": "Barbell Squat",
+  "equipment": "barbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings",
+   "lowerBack"
+  ]
+ },
+ {
+  "id": "fedb:Barbell_Step_Ups",
+  "name": "Barbell Step Ups",
+  "equipment": "barbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Barbell_Walking_Lunge",
+  "name": "Barbell Walking Lunge",
+  "equipment": "barbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Bench_Dips",
+  "name": "Bench Dips",
+  "equipment": "bodyweight",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": [
+   "chest",
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Barbell_Bench_Press_-_Medium_Grip",
+  "name": "Bench Press (Barbell)",
+  "equipment": "barbell",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Bent_Over_Barbell_Row",
+  "name": "Bent Over Barbell Row",
+  "equipment": "barbell",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "biceps",
+   "lats",
+   "rearDelts"
+  ]
+ },
+ {
+  "id": "fedb:Bent_Over_Low-Pulley_Side_Lateral",
+  "name": "Bent Over Low-Pulley Side Lateral",
+  "equipment": "cable",
+  "primary": [
+   "rearDelts"
+  ],
+  "secondary": [
+   "lowerBack",
+   "upperBack"
+  ]
+ },
+ {
+  "id": "fedb:Bent_Over_One-Arm_Long_Bar_Row",
+  "name": "Bent Over One-Arm Long Bar Row",
+  "equipment": "barbell",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "biceps",
+   "lats",
+   "lowerBack"
+  ]
+ },
+ {
+  "id": "fedb:Bent_Over_Two-Arm_Long_Bar_Row",
+  "name": "Bent Over Two-Arm Long Bar Row",
+  "equipment": "barbell",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "biceps",
+   "lats"
+  ]
+ },
+ {
+  "id": "fedb:Bent_Over_Two-Dumbbell_Row",
+  "name": "Bent Over Two-Dumbbell Row",
+  "equipment": "dumbbell",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "biceps",
+   "lats",
+   "rearDelts"
+  ]
+ },
+ {
+  "id": "fedb:Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+  "name": "Bent Over Two-Dumbbell Row With Palms In",
+  "equipment": "dumbbell",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "biceps",
+   "lats"
+  ]
+ },
+ {
+  "id": "fedb:Bent-Arm_Barbell_Pullover",
+  "name": "Bent-Arm Barbell Pullover",
+  "equipment": "barbell",
+  "primary": [
+   "lats"
+  ],
+  "secondary": [
+   "chest",
+   "rearDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Bent-Arm_Dumbbell_Pullover",
+  "name": "Bent-Arm Dumbbell Pullover",
+  "equipment": "dumbbell",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "lats",
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Bent-Knee_Hip_Raise",
+  "name": "Bent-Knee Hip Raise",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Air_Bike",
+  "name": "Bicycle Crunch",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Bodyweight_Squat",
+  "name": "Bodyweight Squat",
+  "equipment": "bodyweight",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Bodyweight_Walking_Lunge",
+  "name": "Bodyweight Walking Lunge",
+  "equipment": "bodyweight",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Box_Squat",
+  "name": "Box Squat",
+  "equipment": "barbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings",
+   "lowerBack"
+  ]
+ },
+ {
+  "id": "x:bulgarian-split-squat-dumbbell",
+  "name": "Bulgarian Split Squat (Dumbbell)",
+  "equipment": "dumbbell",
+  "primary": [
+   "quads",
+   "glutes"
+  ],
+  "secondary": [
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Butterfly",
+  "name": "Butterfly (Pec Deck)",
+  "equipment": "machine",
+  "primary": [
+   "chest"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Cable_Chest_Press",
+  "name": "Cable Chest Press",
+  "equipment": "cable",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Cable_Crossover",
+  "name": "Cable Crossover",
+  "equipment": "cable",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Cable_Crunch",
+  "name": "Cable Crunch",
+  "equipment": "cable",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Cable_Hammer_Curls_-_Rope_Attachment",
+  "name": "Cable Hammer Curls - Rope Attachment",
+  "equipment": "cable",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Cable_Hip_Adduction",
+  "name": "Cable Hip Adduction",
+  "equipment": "cable",
+  "primary": [
+   "quads"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Cable_Internal_Rotation",
+  "name": "Cable Internal Rotation",
+  "equipment": "cable",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "x:cable-lateral-raise",
+  "name": "Cable Lateral Raise",
+  "equipment": "cable",
+  "primary": [
+   "sideDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Cable_Lying_Triceps_Extension",
+  "name": "Cable Lying Triceps Extension",
+  "equipment": "cable",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Cable_One_Arm_Tricep_Extension",
+  "name": "Cable One Arm Tricep Extension",
+  "equipment": "cable",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Cable_Preacher_Curl",
+  "name": "Cable Preacher Curl",
+  "equipment": "cable",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Cable_Rear_Delt_Fly",
+  "name": "Cable Rear Delt Fly",
+  "equipment": "cable",
+  "primary": [
+   "rearDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Cable_Reverse_Crunch",
+  "name": "Cable Reverse Crunch",
+  "equipment": "cable",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Cable_Rope_Overhead_Triceps_Extension",
+  "name": "Cable Rope Overhead Triceps Extension",
+  "equipment": "cable",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Cable_Rope_Rear-Delt_Rows",
+  "name": "Cable Rope Rear-Delt Rows",
+  "equipment": "cable",
+  "primary": [
+   "rearDelts"
+  ],
+  "secondary": [
+   "biceps",
+   "upperBack"
+  ]
+ },
+ {
+  "id": "fedb:Cable_Seated_Crunch",
+  "name": "Cable Seated Crunch",
+  "equipment": "cable",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Cable_Seated_Lateral_Raise",
+  "name": "Cable Seated Lateral Raise",
+  "equipment": "cable",
+  "primary": [
+   "sideDelts"
+  ],
+  "secondary": [
+   "upperBack"
+  ]
+ },
+ {
+  "id": "fedb:Cable_Shoulder_Press",
+  "name": "Cable Shoulder Press",
+  "equipment": "cable",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Cable_Shrugs",
+  "name": "Cable Shrugs",
+  "equipment": "cable",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Cable_Wrist_Curl",
+  "name": "Cable Wrist Curl",
+  "equipment": "cable",
+  "primary": [
+   "forearms"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Calf_Press",
+  "name": "Calf Press",
+  "equipment": "machine",
+  "primary": [
+   "calves"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Calf_Press_On_The_Leg_Press_Machine",
+  "name": "Calf Press On The Leg Press Machine",
+  "equipment": "machine",
+  "primary": [
+   "calves"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Chin-Up",
+  "name": "Chin-Up",
+  "equipment": "bodyweight",
+  "primary": [
+   "lats"
+  ],
+  "secondary": [
+   "biceps",
+   "forearms",
+   "upperBack"
+  ]
+ },
+ {
+  "id": "fedb:Close-Grip_Barbell_Bench_Press",
+  "name": "Close-Grip Barbell Bench Press",
+  "equipment": "barbell",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": [
+   "chest",
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Close-Grip_Dumbbell_Press",
+  "name": "Close-Grip Dumbbell Press",
+  "equipment": "dumbbell",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": [
+   "chest",
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Close-Grip_EZ_Bar_Curl",
+  "name": "Close-Grip EZ Bar Curl",
+  "equipment": "barbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Close-Grip_EZ-Bar_Press",
+  "name": "Close-Grip EZ-Bar Press",
+  "equipment": "ezbar",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": [
+   "chest",
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Close-Grip_Front_Lat_Pulldown",
+  "name": "Close-Grip Front Lat Pulldown",
+  "equipment": "cable",
+  "primary": [
+   "lats"
+  ],
+  "secondary": [
+   "biceps",
+   "upperBack",
+   "rearDelts"
+  ]
+ },
+ {
+  "id": "fedb:Close-Grip_Standing_Barbell_Curl",
+  "name": "Close-Grip Standing Barbell Curl",
+  "equipment": "barbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Concentration_Curls",
+  "name": "Concentration Curls",
+  "equipment": "dumbbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Cross_Body_Hammer_Curl",
+  "name": "Cross Body Hammer Curl",
+  "equipment": "dumbbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Cross-Body_Crunch",
+  "name": "Cross-Body Crunch",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Crunches",
+  "name": "Crunch",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Dead_Bug",
+  "name": "Dead Bug",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Decline_Barbell_Bench_Press",
+  "name": "Decline Barbell Bench Press",
+  "equipment": "barbell",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Decline_Crunch",
+  "name": "Decline Crunch",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Decline_Dumbbell_Bench_Press",
+  "name": "Decline Dumbbell Bench Press",
+  "equipment": "dumbbell",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Decline_Dumbbell_Flyes",
+  "name": "Decline Dumbbell Flyes",
+  "equipment": "dumbbell",
+  "primary": [
+   "chest"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Decline_Dumbbell_Triceps_Extension",
+  "name": "Decline Dumbbell Triceps Extension",
+  "equipment": "dumbbell",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Decline_EZ_Bar_Triceps_Extension",
+  "name": "Decline EZ Bar Triceps Extension",
+  "equipment": "barbell",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Decline_Oblique_Crunch",
+  "name": "Decline Oblique Crunch",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Decline_Push-Up",
+  "name": "Decline Push-Up",
+  "equipment": "bodyweight",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Decline_Reverse_Crunch",
+  "name": "Decline Reverse Crunch",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Decline_Smith_Press",
+  "name": "Decline Smith Press",
+  "equipment": "machine",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Deficit_Deadlift",
+  "name": "Deficit Deadlift",
+  "equipment": "barbell",
+  "primary": [
+   "glutes",
+   "hamstrings",
+   "lowerBack"
+  ],
+  "secondary": [
+   "quads",
+   "upperBack",
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Dip_Machine",
+  "name": "Dip Machine",
+  "equipment": "machine",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": [
+   "chest",
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Dips_-_Chest_Version",
+  "name": "Dips - Chest Version",
+  "equipment": "bodyweight",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Dips_-_Triceps_Version",
+  "name": "Dips - Triceps Version",
+  "equipment": "bodyweight",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": [
+   "chest",
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Drag_Curl",
+  "name": "Drag Curl",
+  "equipment": "barbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Dumbbell_Alternate_Bicep_Curl",
+  "name": "Dumbbell Alternate Bicep Curl",
+  "equipment": "dumbbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Dumbbell_Bench_Press",
+  "name": "Dumbbell Bench Press",
+  "equipment": "dumbbell",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Dumbbell_Bench_Press_with_Neutral_Grip",
+  "name": "Dumbbell Bench Press with Neutral Grip",
+  "equipment": "dumbbell",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Dumbbell_Bicep_Curl",
+  "name": "Dumbbell Bicep Curl",
+  "equipment": "dumbbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Dumbbell_Floor_Press",
+  "name": "Dumbbell Floor Press",
+  "equipment": "dumbbell",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": [
+   "chest",
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Dumbbell_Flyes",
+  "name": "Dumbbell Flyes",
+  "equipment": "dumbbell",
+  "primary": [
+   "chest"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Dumbbell_Incline_Row",
+  "name": "Dumbbell Incline Row",
+  "equipment": "dumbbell",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "biceps",
+   "forearms",
+   "lats",
+   "rearDelts"
+  ]
+ },
+ {
+  "id": "fedb:Dumbbell_Lunges",
+  "name": "Dumbbell Lunge",
+  "equipment": "dumbbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Dumbbell_Lying_Rear_Lateral_Raise",
+  "name": "Dumbbell Lying Rear Lateral Raise",
+  "equipment": "dumbbell",
+  "primary": [
+   "rearDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Dumbbell_One-Arm_Shoulder_Press",
+  "name": "Dumbbell One-Arm Shoulder Press",
+  "equipment": "dumbbell",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Dumbbell_One-Arm_Triceps_Extension",
+  "name": "Dumbbell One-Arm Triceps Extension",
+  "equipment": "dumbbell",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Dumbbell_One-Arm_Upright_Row",
+  "name": "Dumbbell One-Arm Upright Row",
+  "equipment": "dumbbell",
+  "primary": [
+   "sideDelts"
+  ],
+  "secondary": [
+   "biceps",
+   "upperBack"
+  ]
+ },
+ {
+  "id": "fedb:Dumbbell_Prone_Incline_Curl",
+  "name": "Dumbbell Prone Incline Curl",
+  "equipment": "dumbbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Dumbbell_Rear_Lunge",
+  "name": "Dumbbell Rear Lunge",
+  "equipment": "dumbbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Dumbbell_Scaption",
+  "name": "Dumbbell Scaption",
+  "equipment": "dumbbell",
+  "primary": [
+   "sideDelts"
+  ],
+  "secondary": [
+   "upperBack"
+  ]
+ },
+ {
+  "id": "fedb:Dumbbell_Seated_One-Leg_Calf_Raise",
+  "name": "Dumbbell Seated One-Leg Calf Raise",
+  "equipment": "dumbbell",
+  "primary": [
+   "calves"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Dumbbell_Shoulder_Press",
+  "name": "Dumbbell Shoulder Press",
+  "equipment": "dumbbell",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Dumbbell_Shrug",
+  "name": "Dumbbell Shrug",
+  "equipment": "dumbbell",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Dumbbell_Side_Bend",
+  "name": "Dumbbell Side Bend",
+  "equipment": "dumbbell",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Dumbbell_Squat",
+  "name": "Dumbbell Squat",
+  "equipment": "dumbbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings",
+   "lowerBack"
+  ]
+ },
+ {
+  "id": "fedb:Dumbbell_Step_Ups",
+  "name": "Dumbbell Step Ups",
+  "equipment": "dumbbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Elevated_Back_Lunge",
+  "name": "Elevated Back Lunge",
+  "equipment": "barbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Elevated_Cable_Rows",
+  "name": "Elevated Cable Rows",
+  "equipment": "cable",
+  "primary": [
+   "lats"
+  ],
+  "secondary": [
+   "upperBack"
+  ]
+ },
+ {
+  "id": "fedb:External_Rotation",
+  "name": "External Rotation",
+  "equipment": "dumbbell",
+  "primary": [
+   "rearDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:External_Rotation_with_Cable",
+  "name": "External Rotation with Cable",
+  "equipment": "cable",
+  "primary": [
+   "rearDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:EZ-Bar_Curl",
+  "name": "EZ-Bar Curl",
+  "equipment": "ezbar",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:EZ-Bar_Skullcrusher",
+  "name": "EZ-Bar Skullcrusher",
+  "equipment": "ezbar",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Face_Pull",
+  "name": "Face Pull",
+  "equipment": "cable",
+  "primary": [
+   "rearDelts"
+  ],
+  "secondary": [
+   "upperBack"
+  ]
+ },
+ {
+  "id": "fedb:Flat_Bench_Cable_Flyes",
+  "name": "Flat Bench Cable Flyes",
+  "equipment": "cable",
+  "primary": [
+   "chest"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Flat_Bench_Leg_Pull-In",
+  "name": "Flat Bench Leg Pull-In",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Flat_Bench_Lying_Leg_Raise",
+  "name": "Flat Bench Lying Leg Raise",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Floor_Press",
+  "name": "Floor Press",
+  "equipment": "barbell",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": [
+   "chest",
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Flutter_Kicks",
+  "name": "Flutter Kicks",
+  "equipment": "bodyweight",
+  "primary": [
+   "glutes"
+  ],
+  "secondary": [
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Front_Barbell_Squat",
+  "name": "Front Barbell Squat",
+  "equipment": "barbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Front_Cable_Raise",
+  "name": "Front Cable Raise",
+  "equipment": "cable",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Front_Dumbbell_Raise",
+  "name": "Front Dumbbell Raise",
+  "equipment": "dumbbell",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Front_Incline_Dumbbell_Raise",
+  "name": "Front Incline Dumbbell Raise",
+  "equipment": "dumbbell",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Front_Plate_Raise",
+  "name": "Front Plate Raise",
+  "equipment": "other",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Front_Two-Dumbbell_Raise",
+  "name": "Front Two-Dumbbell Raise",
+  "equipment": "dumbbell",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Butt_Lift_Bridge",
+  "name": "Glute Bridge",
+  "equipment": "bodyweight",
+  "primary": [
+   "glutes"
+  ],
+  "secondary": [
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Glute_Ham_Raise",
+  "name": "Glute Ham Raise",
+  "equipment": "machine",
+  "primary": [
+   "hamstrings"
+  ],
+  "secondary": [
+   "glutes"
+  ]
+ },
+ {
+  "id": "fedb:Glute_Kickback",
+  "name": "Glute Kickback",
+  "equipment": "bodyweight",
+  "primary": [
+   "glutes"
+  ],
+  "secondary": [
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Good_Morning",
+  "name": "Good Morning",
+  "equipment": "barbell",
+  "primary": [
+   "hamstrings"
+  ],
+  "secondary": [
+   "abs",
+   "glutes",
+   "lowerBack"
+  ]
+ },
+ {
+  "id": "fedb:Hack_Squat",
+  "name": "Hack Squat",
+  "equipment": "machine",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Hammer_Curls",
+  "name": "Hammer Curls",
+  "equipment": "dumbbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Hammer_Grip_Incline_DB_Bench_Press",
+  "name": "Hammer Grip Incline DB Bench Press",
+  "equipment": "dumbbell",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Handstand_Push-Ups",
+  "name": "Handstand Push-Ups",
+  "equipment": "bodyweight",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Hanging_Leg_Raise",
+  "name": "Hanging Leg Raise",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:High_Cable_Curls",
+  "name": "High Cable Curls",
+  "equipment": "cable",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Thigh_Abductor",
+  "name": "Hip Abduction (Machine)",
+  "equipment": "machine",
+  "primary": [
+   "glutes"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Thigh_Adductor",
+  "name": "Hip Adduction (Machine)",
+  "equipment": "machine",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "x:hip-thrust-machine",
+  "name": "Hip Thrust (Machine)",
+  "equipment": "machine",
+  "primary": [
+   "glutes"
+  ],
+  "secondary": [
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Incline_Barbell_Triceps_Extension",
+  "name": "Incline Barbell Triceps Extension",
+  "equipment": "barbell",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Barbell_Incline_Bench_Press_-_Medium_Grip",
+  "name": "Incline Bench Press (Barbell)",
+  "equipment": "barbell",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Incline_Bench_Pull",
+  "name": "Incline Bench Pull",
+  "equipment": "barbell",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "lats",
+   "rearDelts"
+  ]
+ },
+ {
+  "id": "fedb:Incline_Cable_Chest_Press",
+  "name": "Incline Cable Chest Press",
+  "equipment": "cable",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Incline_Cable_Flye",
+  "name": "Incline Cable Flye",
+  "equipment": "cable",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Incline_Dumbbell_Bench_With_Palms_Facing_In",
+  "name": "Incline Dumbbell Bench With Palms Facing In",
+  "equipment": "dumbbell",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Incline_Dumbbell_Curl",
+  "name": "Incline Dumbbell Curl",
+  "equipment": "dumbbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Incline_Dumbbell_Flyes",
+  "name": "Incline Dumbbell Flyes",
+  "equipment": "dumbbell",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Incline_Dumbbell_Press",
+  "name": "Incline Dumbbell Press",
+  "equipment": "dumbbell",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Incline_Hammer_Curls",
+  "name": "Incline Hammer Curls",
+  "equipment": "dumbbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Incline_Push-Up",
+  "name": "Incline Push-Up",
+  "equipment": "bodyweight",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Inverted_Row",
+  "name": "Inverted Row",
+  "equipment": "bodyweight",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "lats"
+  ]
+ },
+ {
+  "id": "fedb:Jackknife_Sit-Up",
+  "name": "Jackknife Sit-Up",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:JM_Press",
+  "name": "JM Press",
+  "equipment": "barbell",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": [
+   "chest",
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Knee_Hip_Raise_On_Parallel_Bars",
+  "name": "Knee/Hip Raise On Parallel Bars",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Kneeling_Cable_Triceps_Extension",
+  "name": "Kneeling Cable Triceps Extension",
+  "equipment": "cable",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Kneeling_High_Pulley_Row",
+  "name": "Kneeling High Pulley Row",
+  "equipment": "cable",
+  "primary": [
+   "lats"
+  ],
+  "secondary": [
+   "biceps",
+   "upperBack"
+  ]
+ },
+ {
+  "id": "x:lat-pulldown-machine",
+  "name": "Lat Pulldown (Machine)",
+  "equipment": "machine",
+  "primary": [
+   "lats"
+  ],
+  "secondary": [
+   "biceps",
+   "upperBack"
+  ]
+ },
+ {
+  "id": "x:lateral-raise-machine",
+  "name": "Lateral Raise (Machine)",
+  "equipment": "machine",
+  "primary": [
+   "sideDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Leg_Extensions",
+  "name": "Leg Extension",
+  "equipment": "machine",
+  "primary": [
+   "quads"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Leg_Lift",
+  "name": "Leg Lift",
+  "equipment": "bodyweight",
+  "primary": [
+   "glutes"
+  ],
+  "secondary": [
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Leg_Press",
+  "name": "Leg Press",
+  "equipment": "machine",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Leg_Pull-In",
+  "name": "Leg Pull-In",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Leverage_Chest_Press",
+  "name": "Leverage Chest Press",
+  "equipment": "machine",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Leverage_Deadlift",
+  "name": "Leverage Deadlift",
+  "equipment": "machine",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Leverage_Decline_Chest_Press",
+  "name": "Leverage Decline Chest Press",
+  "equipment": "machine",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Leverage_High_Row",
+  "name": "Leverage High Row",
+  "equipment": "machine",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "lats"
+  ]
+ },
+ {
+  "id": "fedb:Leverage_Incline_Chest_Press",
+  "name": "Leverage Incline Chest Press",
+  "equipment": "machine",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Leverage_Iso_Row",
+  "name": "Leverage Iso Row",
+  "equipment": "machine",
+  "primary": [
+   "lats"
+  ],
+  "secondary": [
+   "biceps",
+   "upperBack"
+  ]
+ },
+ {
+  "id": "fedb:Leverage_Shoulder_Press",
+  "name": "Leverage Shoulder Press",
+  "equipment": "machine",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Leverage_Shrug",
+  "name": "Leverage Shrug",
+  "equipment": "machine",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Low_Cable_Crossover",
+  "name": "Low Cable Crossover",
+  "equipment": "cable",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Low_Cable_Triceps_Extension",
+  "name": "Low Cable Triceps Extension",
+  "equipment": "cable",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Lying_Cambered_Barbell_Row",
+  "name": "Lying Cambered Barbell Row",
+  "equipment": "barbell",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "biceps",
+   "lats"
+  ]
+ },
+ {
+  "id": "fedb:Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head",
+  "name": "Lying Close-Grip Barbell Triceps Extension Behind The Head",
+  "equipment": "barbell",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Lying_Close-Grip_Barbell_Triceps_Press_To_Chin",
+  "name": "Lying Close-Grip Barbell Triceps Press To Chin",
+  "equipment": "ezbar",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Lying_Dumbbell_Tricep_Extension",
+  "name": "Lying Dumbbell Tricep Extension",
+  "equipment": "dumbbell",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": [
+   "chest",
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Lying_Leg_Curls",
+  "name": "Lying Leg Curl",
+  "equipment": "machine",
+  "primary": [
+   "hamstrings"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Lying_Machine_Squat",
+  "name": "Lying Machine Squat",
+  "equipment": "machine",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Lying_One-Arm_Lateral_Raise",
+  "name": "Lying One-Arm Lateral Raise",
+  "equipment": "dumbbell",
+  "primary": [
+   "sideDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Lying_Rear_Delt_Raise",
+  "name": "Lying Rear Delt Raise",
+  "equipment": "dumbbell",
+  "primary": [
+   "rearDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Lying_T-Bar_Row",
+  "name": "Lying T-Bar Row",
+  "equipment": "machine",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "biceps",
+   "lats"
+  ]
+ },
+ {
+  "id": "fedb:Lying_Triceps_Press",
+  "name": "Lying Triceps Press",
+  "equipment": "ezbar",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Machine_Bench_Press",
+  "name": "Machine Bench Press",
+  "equipment": "machine",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Machine_Bicep_Curl",
+  "name": "Machine Bicep Curl",
+  "equipment": "machine",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Machine_Preacher_Curls",
+  "name": "Machine Preacher Curls",
+  "equipment": "machine",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Machine_Shoulder_Military_Press",
+  "name": "Machine Shoulder (Military) Press",
+  "equipment": "machine",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Machine_Triceps_Extension",
+  "name": "Machine Triceps Extension",
+  "equipment": "machine",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Middle_Back_Shrug",
+  "name": "Middle Back Shrug",
+  "equipment": "dumbbell",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Narrow_Stance_Hack_Squats",
+  "name": "Narrow Stance Hack Squats",
+  "equipment": "machine",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Narrow_Stance_Leg_Press",
+  "name": "Narrow Stance Leg Press",
+  "equipment": "machine",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Narrow_Stance_Squats",
+  "name": "Narrow Stance Squats",
+  "equipment": "barbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings",
+   "lowerBack"
+  ]
+ },
+ {
+  "id": "fedb:Natural_Glute_Ham_Raise",
+  "name": "Natural Glute Ham Raise",
+  "equipment": "bodyweight",
+  "primary": [
+   "hamstrings"
+  ],
+  "secondary": [
+   "glutes",
+   "lowerBack"
+  ]
+ },
+ {
+  "id": "fedb:Oblique_Crunches",
+  "name": "Oblique Crunches",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:One_Arm_Dumbbell_Bench_Press",
+  "name": "One Arm Dumbbell Bench Press",
+  "equipment": "dumbbell",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:One_Arm_Dumbbell_Preacher_Curl",
+  "name": "One Arm Dumbbell Preacher Curl",
+  "equipment": "dumbbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:One_Arm_Lat_Pulldown",
+  "name": "One Arm Lat Pulldown",
+  "equipment": "cable",
+  "primary": [
+   "lats"
+  ],
+  "secondary": [
+   "biceps",
+   "upperBack"
+  ]
+ },
+ {
+  "id": "fedb:One-Arm_Dumbbell_Row",
+  "name": "One-Arm Dumbbell Row",
+  "equipment": "dumbbell",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "biceps",
+   "lats",
+   "rearDelts"
+  ]
+ },
+ {
+  "id": "fedb:One-Arm_Flat_Bench_Dumbbell_Flye",
+  "name": "One-Arm Flat Bench Dumbbell Flye",
+  "equipment": "dumbbell",
+  "primary": [
+   "chest"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:One-Arm_Incline_Lateral_Raise",
+  "name": "One-Arm Incline Lateral Raise",
+  "equipment": "dumbbell",
+  "primary": [
+   "sideDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:One-Arm_Side_Laterals",
+  "name": "One-Arm Side Laterals",
+  "equipment": "dumbbell",
+  "primary": [
+   "sideDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:One-Legged_Cable_Kickback",
+  "name": "One-Legged Cable Kickback",
+  "equipment": "cable",
+  "primary": [
+   "glutes"
+  ],
+  "secondary": [
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Overhead_Cable_Curl",
+  "name": "Overhead Cable Curl",
+  "equipment": "cable",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Pallof_Press",
+  "name": "Pallof Press",
+  "equipment": "cable",
+  "primary": [
+   "abs"
+  ],
+  "secondary": [
+   "chest",
+   "rearDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench",
+  "name": "Palms-Down Dumbbell Wrist Curl Over A Bench",
+  "equipment": "dumbbell",
+  "primary": [
+   "forearms"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Palms-Down_Wrist_Curl_Over_A_Bench",
+  "name": "Palms-Down Wrist Curl Over A Bench",
+  "equipment": "barbell",
+  "primary": [
+   "forearms"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Palms-Up_Barbell_Wrist_Curl_Over_A_Bench",
+  "name": "Palms-Up Barbell Wrist Curl Over A Bench",
+  "equipment": "barbell",
+  "primary": [
+   "forearms"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench",
+  "name": "Palms-Up Dumbbell Wrist Curl Over A Bench",
+  "equipment": "dumbbell",
+  "primary": [
+   "forearms"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "x:pendulum-squat-machine",
+  "name": "Pendulum Squat (Machine)",
+  "equipment": "machine",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes"
+  ]
+ },
+ {
+  "id": "fedb:Plank",
+  "name": "Plank",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Plie_Dumbbell_Squat",
+  "name": "Plie Dumbbell Squat",
+  "equipment": "dumbbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "abs",
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Preacher_Curl",
+  "name": "Preacher Curl",
+  "equipment": "barbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Preacher_Hammer_Dumbbell_Curl",
+  "name": "Preacher Hammer Dumbbell Curl",
+  "equipment": "dumbbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Press_Sit-Up",
+  "name": "Press Sit-Up",
+  "equipment": "barbell",
+  "primary": [
+   "abs"
+  ],
+  "secondary": [
+   "chest",
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Pull_Through",
+  "name": "Pull Through",
+  "equipment": "cable",
+  "primary": [
+   "glutes"
+  ],
+  "secondary": [
+   "hamstrings",
+   "lowerBack"
+  ]
+ },
+ {
+  "id": "fedb:Pullups",
+  "name": "Pull-Up",
+  "equipment": "bodyweight",
+  "primary": [
+   "lats"
+  ],
+  "secondary": [
+   "biceps",
+   "upperBack"
+  ]
+ },
+ {
+  "id": "fedb:Pushups",
+  "name": "Push-Up",
+  "equipment": "bodyweight",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Push-Up_Wide",
+  "name": "Push-Up Wide",
+  "equipment": "bodyweight",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "abs",
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Push-Ups_-_Close_Triceps_Position",
+  "name": "Push-Ups - Close Triceps Position",
+  "equipment": "bodyweight",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": [
+   "chest",
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Push-Ups_With_Feet_Elevated",
+  "name": "Push-Ups With Feet Elevated",
+  "equipment": "bodyweight",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Rack_Pulls",
+  "name": "Rack Pulls",
+  "equipment": "barbell",
+  "primary": [
+   "lowerBack"
+  ],
+  "secondary": [
+   "forearms",
+   "glutes",
+   "hamstrings",
+   "upperBack"
+  ]
+ },
+ {
+  "id": "fedb:Reverse_Barbell_Curl",
+  "name": "Reverse Barbell Curl",
+  "equipment": "barbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Reverse_Barbell_Preacher_Curls",
+  "name": "Reverse Barbell Preacher Curls",
+  "equipment": "ezbar",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Reverse_Cable_Curl",
+  "name": "Reverse Cable Curl",
+  "equipment": "cable",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Reverse_Crunch",
+  "name": "Reverse Crunch",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Reverse_Flyes",
+  "name": "Reverse Flyes",
+  "equipment": "dumbbell",
+  "primary": [
+   "rearDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Reverse_Grip_Bent-Over_Rows",
+  "name": "Reverse Grip Bent-Over Rows",
+  "equipment": "barbell",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "biceps",
+   "lats",
+   "rearDelts"
+  ]
+ },
+ {
+  "id": "fedb:Reverse_Grip_Triceps_Pushdown",
+  "name": "Reverse Grip Triceps Pushdown",
+  "equipment": "cable",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Reverse_Hyperextension",
+  "name": "Reverse Hyperextension",
+  "equipment": "machine",
+  "primary": [
+   "hamstrings"
+  ],
+  "secondary": [
+   "glutes"
+  ]
+ },
+ {
+  "id": "fedb:Reverse_Machine_Flyes",
+  "name": "Reverse Pec Deck",
+  "equipment": "machine",
+  "primary": [
+   "rearDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Romanian_Deadlift",
+  "name": "Romanian Deadlift",
+  "equipment": "barbell",
+  "primary": [
+   "hamstrings"
+  ],
+  "secondary": [
+   "glutes",
+   "lowerBack"
+  ]
+ },
+ {
+  "id": "x:romanian-deadlift-dumbbell",
+  "name": "Romanian Deadlift (Dumbbell)",
+  "equipment": "dumbbell",
+  "primary": [
+   "hamstrings"
+  ],
+  "secondary": [
+   "glutes",
+   "lowerBack"
+  ]
+ },
+ {
+  "id": "fedb:Rope_Crunch",
+  "name": "Rope Crunch",
+  "equipment": "cable",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Rope_Straight-Arm_Pulldown",
+  "name": "Rope Straight-Arm Pulldown",
+  "equipment": "cable",
+  "primary": [
+   "lats"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Russian_Twist",
+  "name": "Russian Twist",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": [
+   "lowerBack"
+  ]
+ },
+ {
+  "id": "fedb:Seated_Barbell_Military_Press",
+  "name": "Seated Barbell Military Press",
+  "equipment": "barbell",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Seated_Bent-Over_Rear_Delt_Raise",
+  "name": "Seated Bent-Over Rear Delt Raise",
+  "equipment": "dumbbell",
+  "primary": [
+   "rearDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+  "name": "Seated Bent-Over Two-Arm Dumbbell Triceps Extension",
+  "equipment": "dumbbell",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Seated_Cable_Rows",
+  "name": "Seated Cable Row",
+  "equipment": "cable",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "biceps",
+   "lats",
+   "rearDelts"
+  ]
+ },
+ {
+  "id": "fedb:Seated_Cable_Shoulder_Press",
+  "name": "Seated Cable Shoulder Press",
+  "equipment": "cable",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Seated_Calf_Raise",
+  "name": "Seated Calf Raise",
+  "equipment": "machine",
+  "primary": [
+   "calves"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Seated_Dumbbell_Curl",
+  "name": "Seated Dumbbell Curl",
+  "equipment": "dumbbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Seated_Dumbbell_Palms-Down_Wrist_Curl",
+  "name": "Seated Dumbbell Palms-Down Wrist Curl",
+  "equipment": "dumbbell",
+  "primary": [
+   "forearms"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Seated_Dumbbell_Palms-Up_Wrist_Curl",
+  "name": "Seated Dumbbell Palms-Up Wrist Curl",
+  "equipment": "dumbbell",
+  "primary": [
+   "forearms"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Seated_Dumbbell_Press",
+  "name": "Seated Dumbbell Press",
+  "equipment": "dumbbell",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Seated_Leg_Curl",
+  "name": "Seated Leg Curl",
+  "equipment": "machine",
+  "primary": [
+   "hamstrings"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Seated_Leg_Tucks",
+  "name": "Seated Leg Tucks",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Seated_One-arm_Cable_Pulley_Rows",
+  "name": "Seated One-arm Cable Pulley Rows",
+  "equipment": "cable",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "biceps",
+   "lats"
+  ]
+ },
+ {
+  "id": "fedb:Seated_Palm-Up_Barbell_Wrist_Curl",
+  "name": "Seated Palm-Up Barbell Wrist Curl",
+  "equipment": "barbell",
+  "primary": [
+   "forearms"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Seated_Palms-Down_Barbell_Wrist_Curl",
+  "name": "Seated Palms-Down Barbell Wrist Curl",
+  "equipment": "barbell",
+  "primary": [
+   "forearms"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "x:seated-row-machine",
+  "name": "Seated Row (Machine)",
+  "equipment": "machine",
+  "primary": [
+   "upperBack",
+   "lats"
+  ],
+  "secondary": [
+   "biceps",
+   "rearDelts"
+  ]
+ },
+ {
+  "id": "fedb:Seated_Side_Lateral_Raise",
+  "name": "Seated Side Lateral Raise",
+  "equipment": "dumbbell",
+  "primary": [
+   "sideDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Seated_Triceps_Press",
+  "name": "Seated Triceps Press",
+  "equipment": "dumbbell",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl",
+  "name": "Seated Two-Arm Palms-Up Low-Pulley Wrist Curl",
+  "equipment": "cable",
+  "primary": [
+   "forearms"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Shotgun_Row",
+  "name": "Shotgun Row",
+  "equipment": "cable",
+  "primary": [
+   "lats"
+  ],
+  "secondary": [
+   "biceps",
+   "upperBack"
+  ]
+ },
+ {
+  "id": "fedb:Side_Bridge",
+  "name": "Side Bridge",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": [
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Side_Jackknife",
+  "name": "Side Jackknife",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Side_Lateral_Raise",
+  "name": "Side Lateral Raise",
+  "equipment": "dumbbell",
+  "primary": [
+   "sideDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Single_Leg_Glute_Bridge",
+  "name": "Single Leg Glute Bridge",
+  "equipment": "bodyweight",
+  "primary": [
+   "glutes"
+  ],
+  "secondary": [
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Single-Arm_Cable_Crossover",
+  "name": "Single-Arm Cable Crossover",
+  "equipment": "cable",
+  "primary": [
+   "chest"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Single-Leg_Leg_Extension",
+  "name": "Single-Leg Leg Extension",
+  "equipment": "machine",
+  "primary": [
+   "quads"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Sit-Up",
+  "name": "Sit-Up",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Smith_Machine_Bench_Press",
+  "name": "Smith Machine Bench Press",
+  "equipment": "machine",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Smith_Machine_Bent_Over_Row",
+  "name": "Smith Machine Bent Over Row",
+  "equipment": "machine",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "biceps",
+   "lats",
+   "rearDelts"
+  ]
+ },
+ {
+  "id": "fedb:Smith_Machine_Calf_Raise",
+  "name": "Smith Machine Calf Raise",
+  "equipment": "machine",
+  "primary": [
+   "calves"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Smith_Machine_Close-Grip_Bench_Press",
+  "name": "Smith Machine Close-Grip Bench Press",
+  "equipment": "machine",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": [
+   "chest",
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Smith_Machine_Decline_Press",
+  "name": "Smith Machine Decline Press",
+  "equipment": "machine",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Smith_Machine_Incline_Bench_Press",
+  "name": "Smith Machine Incline Bench Press",
+  "equipment": "machine",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Smith_Machine_Overhead_Shoulder_Press",
+  "name": "Smith Machine Overhead Shoulder Press",
+  "equipment": "machine",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Smith_Machine_Squat",
+  "name": "Smith Machine Squat",
+  "equipment": "machine",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings",
+   "lowerBack"
+  ]
+ },
+ {
+  "id": "fedb:Smith_Machine_Stiff-Legged_Deadlift",
+  "name": "Smith Machine Stiff-Legged Deadlift",
+  "equipment": "machine",
+  "primary": [
+   "hamstrings"
+  ],
+  "secondary": [
+   "glutes",
+   "lowerBack"
+  ]
+ },
+ {
+  "id": "fedb:Smith_Machine_Upright_Row",
+  "name": "Smith Machine Upright Row",
+  "equipment": "machine",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "biceps",
+   "sideDelts"
+  ]
+ },
+ {
+  "id": "fedb:Smith_Single-Leg_Split_Squat",
+  "name": "Smith Single-Leg Split Squat",
+  "equipment": "machine",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Spider_Curl",
+  "name": "Spider Curl",
+  "equipment": "ezbar",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Split_Squat_with_Dumbbells",
+  "name": "Split Squat with Dumbbells",
+  "equipment": "dumbbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Standing_Alternating_Dumbbell_Press",
+  "name": "Standing Alternating Dumbbell Press",
+  "equipment": "dumbbell",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Standing_Barbell_Calf_Raise",
+  "name": "Standing Barbell Calf Raise",
+  "equipment": "barbell",
+  "primary": [
+   "calves"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+  "name": "Standing Bent-Over Two-Arm Dumbbell Triceps Extension",
+  "equipment": "dumbbell",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Standing_Biceps_Cable_Curl",
+  "name": "Standing Biceps Cable Curl",
+  "equipment": "cable",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Standing_Cable_Chest_Press",
+  "name": "Standing Cable Chest Press",
+  "equipment": "cable",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Standing_Cable_Wood_Chop",
+  "name": "Standing Cable Wood Chop",
+  "equipment": "cable",
+  "primary": [
+   "abs"
+  ],
+  "secondary": [
+   "rearDelts"
+  ]
+ },
+ {
+  "id": "fedb:Standing_Calf_Raises",
+  "name": "Standing Calf Raises",
+  "equipment": "machine",
+  "primary": [
+   "calves"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Standing_Concentration_Curl",
+  "name": "Standing Concentration Curl",
+  "equipment": "dumbbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Standing_Dumbbell_Calf_Raise",
+  "name": "Standing Dumbbell Calf Raise",
+  "equipment": "dumbbell",
+  "primary": [
+   "calves"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Standing_Dumbbell_Press",
+  "name": "Standing Dumbbell Press",
+  "equipment": "dumbbell",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Standing_Dumbbell_Reverse_Curl",
+  "name": "Standing Dumbbell Reverse Curl",
+  "equipment": "dumbbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Standing_Dumbbell_Triceps_Extension",
+  "name": "Standing Dumbbell Triceps Extension",
+  "equipment": "dumbbell",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Standing_Dumbbell_Upright_Row",
+  "name": "Standing Dumbbell Upright Row",
+  "equipment": "dumbbell",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "biceps",
+   "sideDelts"
+  ]
+ },
+ {
+  "id": "fedb:Standing_Front_Barbell_Raise_Over_Head",
+  "name": "Standing Front Barbell Raise Over Head",
+  "equipment": "barbell",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Standing_Leg_Curl",
+  "name": "Standing Leg Curl",
+  "equipment": "machine",
+  "primary": [
+   "hamstrings"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Standing_Low-Pulley_Deltoid_Raise",
+  "name": "Standing Low-Pulley Deltoid Raise",
+  "equipment": "cable",
+  "primary": [
+   "sideDelts"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Standing_Low-Pulley_One-Arm_Triceps_Extension",
+  "name": "Standing Low-Pulley One-Arm Triceps Extension",
+  "equipment": "cable",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": [
+   "chest",
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Standing_Military_Press",
+  "name": "Standing Military Press",
+  "equipment": "barbell",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Standing_One-Arm_Cable_Curl",
+  "name": "Standing One-Arm Cable Curl",
+  "equipment": "cable",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Standing_One-Arm_Dumbbell_Triceps_Extension",
+  "name": "Standing One-Arm Dumbbell Triceps Extension",
+  "equipment": "dumbbell",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": [
+   "chest",
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Standing_Overhead_Barbell_Triceps_Extension",
+  "name": "Standing Overhead Barbell Triceps Extension",
+  "equipment": "barbell",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": [
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Standing_Palm-In_One-Arm_Dumbbell_Press",
+  "name": "Standing Palm-In One-Arm Dumbbell Press",
+  "equipment": "dumbbell",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Standing_Palms-In_Dumbbell_Press",
+  "name": "Standing Palms-In Dumbbell Press",
+  "equipment": "dumbbell",
+  "primary": [
+   "frontDelts"
+  ],
+  "secondary": [
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Standing_Rope_Crunch",
+  "name": "Standing Rope Crunch",
+  "equipment": "cable",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Stiff-Legged_Barbell_Deadlift",
+  "name": "Stiff-Legged Barbell Deadlift",
+  "equipment": "barbell",
+  "primary": [
+   "hamstrings"
+  ],
+  "secondary": [
+   "glutes",
+   "lowerBack"
+  ]
+ },
+ {
+  "id": "fedb:Stiff-Legged_Dumbbell_Deadlift",
+  "name": "Stiff-Legged Dumbbell Deadlift",
+  "equipment": "dumbbell",
+  "primary": [
+   "hamstrings"
+  ],
+  "secondary": [
+   "glutes",
+   "lowerBack"
+  ]
+ },
+ {
+  "id": "fedb:Straight-Arm_Dumbbell_Pullover",
+  "name": "Straight-Arm Dumbbell Pullover",
+  "equipment": "dumbbell",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "lats",
+   "rearDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Straight-Arm_Pulldown",
+  "name": "Straight-Arm Pulldown",
+  "equipment": "cable",
+  "primary": [
+   "lats"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Sumo_Deadlift",
+  "name": "Sumo Deadlift",
+  "equipment": "barbell",
+  "primary": [
+   "hamstrings"
+  ],
+  "secondary": [
+   "quads",
+   "forearms",
+   "glutes",
+   "lowerBack",
+   "upperBack"
+  ]
+ },
+ {
+  "id": "fedb:T-Bar_Row_with_Handle",
+  "name": "T-Bar Row with Handle",
+  "equipment": "barbell",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "biceps",
+   "lats"
+  ]
+ },
+ {
+  "id": "fedb:Tate_Press",
+  "name": "Tate Press",
+  "equipment": "dumbbell",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": [
+   "chest",
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Trap_Bar_Deadlift",
+  "name": "Trap Bar Deadlift",
+  "equipment": "barbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Tricep_Dumbbell_Kickback",
+  "name": "Tricep Dumbbell Kickback",
+  "equipment": "dumbbell",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Triceps_Overhead_Extension_with_Rope",
+  "name": "Triceps Overhead Extension with Rope",
+  "equipment": "cable",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Triceps_Pushdown",
+  "name": "Triceps Pushdown",
+  "equipment": "cable",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Triceps_Pushdown_-_Rope_Attachment",
+  "name": "Triceps Pushdown - Rope Attachment",
+  "equipment": "cable",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Triceps_Pushdown_-_V-Bar_Attachment",
+  "name": "Triceps Pushdown - V-Bar Attachment",
+  "equipment": "cable",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Tuck_Crunch",
+  "name": "Tuck Crunch",
+  "equipment": "bodyweight",
+  "primary": [
+   "abs"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Two-Arm_Dumbbell_Preacher_Curl",
+  "name": "Two-Arm Dumbbell Preacher Curl",
+  "equipment": "dumbbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Underhand_Cable_Pulldowns",
+  "name": "Underhand Cable Pulldowns",
+  "equipment": "cable",
+  "primary": [
+   "lats"
+  ],
+  "secondary": [
+   "biceps",
+   "upperBack",
+   "rearDelts"
+  ]
+ },
+ {
+  "id": "fedb:Upright_Barbell_Row",
+  "name": "Upright Barbell Row",
+  "equipment": "barbell",
+  "primary": [
+   "sideDelts"
+  ],
+  "secondary": [
+   "upperBack"
+  ]
+ },
+ {
+  "id": "fedb:Upright_Cable_Row",
+  "name": "Upright Cable Row",
+  "equipment": "cable",
+  "primary": [
+   "upperBack"
+  ],
+  "secondary": [
+   "sideDelts"
+  ]
+ },
+ {
+  "id": "fedb:V-Bar_Pulldown",
+  "name": "V-Bar Pulldown",
+  "equipment": "cable",
+  "primary": [
+   "lats"
+  ],
+  "secondary": [
+   "biceps",
+   "upperBack",
+   "rearDelts"
+  ]
+ },
+ {
+  "id": "fedb:V-Bar_Pullup",
+  "name": "V-Bar Pullup",
+  "equipment": "bodyweight",
+  "primary": [
+   "lats"
+  ],
+  "secondary": [
+   "biceps",
+   "upperBack",
+   "rearDelts"
+  ]
+ },
+ {
+  "id": "fedb:Weighted_Bench_Dip",
+  "name": "Weighted Bench Dip",
+  "equipment": "bodyweight",
+  "primary": [
+   "triceps"
+  ],
+  "secondary": [
+   "chest",
+   "frontDelts"
+  ]
+ },
+ {
+  "id": "fedb:Weighted_Pull_Ups",
+  "name": "Weighted Pull-Up",
+  "equipment": "bodyweight",
+  "primary": [
+   "lats"
+  ],
+  "secondary": [
+   "biceps",
+   "upperBack"
+  ]
+ },
+ {
+  "id": "fedb:Weighted_Sissy_Squat",
+  "name": "Weighted Sissy Squat",
+  "equipment": "barbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Wide_Stance_Barbell_Squat",
+  "name": "Wide Stance Barbell Squat",
+  "equipment": "barbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings",
+   "lowerBack"
+  ]
+ },
+ {
+  "id": "fedb:Wide-Grip_Barbell_Bench_Press",
+  "name": "Wide-Grip Barbell Bench Press",
+  "equipment": "barbell",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Wide-Grip_Decline_Barbell_Bench_Press",
+  "name": "Wide-Grip Decline Barbell Bench Press",
+  "equipment": "barbell",
+  "primary": [
+   "chest"
+  ],
+  "secondary": [
+   "frontDelts",
+   "triceps"
+  ]
+ },
+ {
+  "id": "fedb:Wide-Grip_Lat_Pulldown",
+  "name": "Wide-Grip Lat Pulldown",
+  "equipment": "cable",
+  "primary": [
+   "lats"
+  ],
+  "secondary": [
+   "biceps",
+   "upperBack",
+   "rearDelts"
+  ]
+ },
+ {
+  "id": "fedb:Wide-Grip_Standing_Barbell_Curl",
+  "name": "Wide-Grip Standing Barbell Curl",
+  "equipment": "barbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": []
+ },
+ {
+  "id": "fedb:Wrist_Roller",
+  "name": "Wrist Roller",
+  "equipment": "other",
+  "primary": [
+   "forearms"
+  ],
+  "secondary": [
+   "rearDelts"
+  ]
+ },
+ {
+  "id": "fedb:Zercher_Squats",
+  "name": "Zercher Squats",
+  "equipment": "barbell",
+  "primary": [
+   "quads"
+  ],
+  "secondary": [
+   "glutes",
+   "hamstrings"
+  ]
+ },
+ {
+  "id": "fedb:Zottman_Curl",
+  "name": "Zottman Curl",
+  "equipment": "dumbbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ },
+ {
+  "id": "fedb:Zottman_Preacher_Curl",
+  "name": "Zottman Preacher Curl",
+  "equipment": "dumbbell",
+  "primary": [
+   "biceps"
+  ],
+  "secondary": [
+   "forearms"
+  ]
+ }
+]
