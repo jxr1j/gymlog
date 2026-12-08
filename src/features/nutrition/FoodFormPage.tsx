@@ -148,7 +148,15 @@ export default function FoodFormPage() {
               <label key={f.key} className="flex min-h-14 items-center gap-3 px-4 py-2">
                 <span className={`flex-1 ${submitted && values[f.key] === null ? 'text-red-300' : 'text-zinc-200'}`}>{f.label}</span>
                 <div className="w-28">
-                  <NumberField decimal ariaLabel={`${f.label} pro 100 g`} value={values[f.key]} max={f.key === 'kcal' ? 900 : 100} placeholder="0" onChange={(v) => setValues({ ...values, [f.key]: v })} />
+                  <NumberField
+                    decimal
+                    ariaLabel={`${f.label} pro 100 g`}
+                    value={values[f.key]}
+                    max={f.key === 'kcal' ? 900 : 100}
+                    placeholder="–"
+                    className={draft && !existing && values[f.key] === null ? 'ring-1 ring-amber-300/60' : ''}
+                    onChange={(v) => setValues({ ...values, [f.key]: v })}
+                  />
                 </div>
                 <span className="w-9 text-sm text-zinc-500">{f.unit}</span>
               </label>

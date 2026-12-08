@@ -1,8 +1,8 @@
-import { ChevronRight, Layers, Plus, Search, Star, X } from 'lucide-react';
+import { ChevronRight, Layers, Plus, ScanBarcode, Search, Star, X } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { Button } from '../../components/Button';
-import { Page } from '../../components/Page';
+import { IconButton, Page } from '../../components/Page';
 import { Segmented } from '../../components/Segmented';
 import { db } from '../../db/db';
 import type { Food, MealTemplate, MealType } from '../../db/types';
@@ -49,6 +49,7 @@ export default function AddFoodPage() {
   const frequent = lookup(usage?.frequent);
   const favorites = (foods ?? []).filter((f) => f.favorite);
   const newFoodPath = `/nutrition/foods/new?date=${date}&meal=${meal}${query.trim() ? `&name=${encodeURIComponent(query.trim())}` : ''}`;
+  const scan = () => navigate(`/nutrition/scan?date=${date}&meal=${meal}`);
 
   const addFromTemplate = async (t: MealTemplate) => {
     await addTemplate(db, t, date, meal);
@@ -82,7 +83,16 @@ export default function AddFoodPage() {
   );
 
   return (
-    <Page title="Hinzufügen" back sticky={header}>
+    <Page
+      title="Hinzufügen"
+      back
+      sticky={header}
+      actions={
+        <IconButton label="Barcode scannen" onClick={scan}>
+          <ScanBarcode size={24} />
+        </IconButton>
+      }
+    >
       {foods === undefined ? null : query.trim() ? (
         <>
           <List>{results.map(row)}</List>
@@ -93,9 +103,14 @@ export default function AddFoodPage() {
         </>
       ) : (
         <>
-          <Button variant="secondary" className="w-full" onClick={() => navigate(newFoodPath)}>
-            <Plus size={20} /> Neues Lebensmittel
-          </Button>
+          <div className="grid grid-cols-2 gap-2">
+            <Button variant="secondary" onClick={scan}>
+              <ScanBarcode size={20} /> Scannen
+            </Button>
+            <Button variant="secondary" onClick={() => navigate(newFoodPath)}>
+              <Plus size={20} /> Neu anlegen
+            </Button>
+          </div>
 
           {templates && templates.length > 0 && (
             <Group title="Standardmahlzeiten">
@@ -125,7 +140,7 @@ export default function AddFoodPage() {
             <Group title={`Alle Lebensmittel (${foods.length})`}>{foods.map(row)}</Group>
           ) : (
             <div className="mt-6 rounded-2xl bg-zinc-900 p-5 text-center text-sm text-zinc-400">
-              Noch keine Lebensmittel. Lege deine häufigsten Lebensmittel einmal mit den Werten pro 100 g an, danach sind sie mit wenigen Taps erfasst.
+              Noch keine Lebensmittel. Scanne einen Barcode oder lege deine häufigsten Lebensmittel einmal mit den Werten pro 100 g an. Danach sind sie mit wenigen Taps erfasst.
             </div>
           )}
         </>

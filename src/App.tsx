@@ -27,6 +27,7 @@ const NutritionPage = lazy(() => import('./features/nutrition/NutritionPage'));
 const AddFoodPage = lazy(() => import('./features/nutrition/AddFoodPage'));
 const FoodFormPage = lazy(() => import('./features/nutrition/FoodFormPage'));
 const TemplateEditorPage = lazy(() => import('./features/nutrition/TemplateEditorPage'));
+const ScanPage = lazy(() => import('./features/nutrition/ScanPage'));
 
 const FOCUS_ROUTES = [/^\/workout$/, /^\/summary\//, /^\/history\/[^/]+\/edit$/];
 
@@ -47,6 +48,7 @@ function Layout() {
             <Route path="/summary/:id" element={<SummaryPage />} />
             <Route path="/nutrition" element={<NutritionPage />} />
             <Route path="/nutrition/add" element={<AddFoodPage />} />
+            <Route path="/nutrition/scan" element={<ScanPage />} />
             <Route path="/nutrition/foods/new" element={<FoodFormPage />} />
             <Route path="/nutrition/foods/:id" element={<FoodFormPage />} />
             <Route path="/nutrition/templates/:id" element={<TemplateEditorPage />} />
