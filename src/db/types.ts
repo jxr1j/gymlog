@@ -55,6 +55,9 @@ export interface WorkoutExercise {
   id: string;
   exerciseId: string;
   supersetId?: string;
+  /** rep target copied from the routine */
+  repsMin?: number;
+  repsMax?: number;
   sets: WorkoutSet[];
 }
 
