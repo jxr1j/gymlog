@@ -12,7 +12,26 @@ Browser (IndexedDB) – kein Konto, kein Server, voll offline.
 - **Android (Chrome):** Seite öffnen → Menü ⋮ → „App installieren“.
 
 Als installierte App bleiben die Daten zuverlässig gespeichert. Trotzdem regelmässig
-ein Backup exportieren (Einstellungen, ab Etappe 5).
+eine Sicherung exportieren: Training → ⚙︎ Einstellungen → „Sicherung exportieren“
+(auf dem iPhone im Teilen-Menü „In Dateien sichern“ wählen). Die App erinnert daran,
+wenn die letzte Sicherung über 14 Tage her ist.
+
+## Funktionen
+
+- **Übungen:** ~340 Gym-Übungen mit Primär-/Sekundärmuskeln, Suche, Filter, eigene Übungen.
+- **Routinen & Split:** Übungen per Drag & Drop, Ziel-Sätze/-Wdh., Supersätze; Split als
+  Rotation, Startscreen zeigt das nächste Workout (überspringen oder andere wählen).
+- **Workout:** Vorher-Werte und Vorbefüllung, Satztypen (Aufwärmen, Drop, Versagen), RPE,
+  Pausentimer mit Ton/Vibration und ±15 s, Übungen tauschen, Notizen, Rekorde direkt am Satz,
+  Fortsetzen nach Neustart, Zusammenfassung.
+- **Verlauf:** Liste und Kalender, Workouts nachträglich bearbeiten oder löschen.
+- **Fortschritt:** pro Muskelgruppe harte Sätze, Volumen oder Kraftindex pro Woche mit Trend;
+  pro Übung Gewicht, 1RM und Volumen über Zeit, Rekorde und Historie.
+- **Daten:** Sicherung als JSON (Export/Import), Verlauf als CSV.
+
+Hinweis iPhone: Der Pausen-Ton kommt nur, solange GymLog geöffnet ist (iOS stoppt Web-Apps
+im Hintergrund); Vibration unterstützt Safari nicht. Während eines Workouts bleibt der
+Bildschirm an.
 
 ## Entwicklung
 

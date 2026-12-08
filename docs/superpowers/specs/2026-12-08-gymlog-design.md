@@ -130,14 +130,19 @@ interface Workout { id: string; name: string; routineId?: string; status: 'activ
   beim App-Start erscheint es direkt bzw. als Leiste „Workout läuft – fortsetzen“.
 - Satzzeile: Typ-Badge (tippen wechselt W/1/D/F), Vorher-Wert, kg, Wdh., Haken.
   Vorher-Werte: Satz gleicher Position im letzten abgeschlossenen Workout mit
-  dieser Übung. Vorbefüllung neuer Sätze: vorheriger Satz im aktuellen Workout,
-  sonst Vorher-Wert, sonst Ziel-Wdh. RPE optional (ausklappbar).
+  dieser Übung (antippen übernimmt sie). Beim Start werden kg/Wdh. mit den
+  Vorher-Werten vorbefüllt; Ziel-Wdh. erscheinen nur als Platzhalter. Ein
+  abgehakter Satz überträgt sein Gewicht in die folgenden leeren Sätze gleichen
+  Typs. Haken ohne Wdh. springt ins Wdh.-Feld. RPE optional (Satz-Menü).
+  `WorkoutExercise` übernimmt `repsMin/repsMax` aus der Routine.
 - Pausentimer startet nach Haken (Pausenzeit der Übung, sonst Standard). Bei
   Supersätzen erst nach der letzten Übung der Runde. ±15 s, Überspringen.
   Ende: Ton + Vibration (wo möglich). Zustand in `kv.restTimer`.
 - Übungen hinzufügen, entfernen, tauschen; bleibende Notiz pro Übung.
 - Kopf: Dauer, Gesamtvolumen, „Beenden“. Zusammenfassung: Dauer, Volumen,
-  Sätze, neue Rekorde. Leere/nicht abgehakte Sätze werden beim Beenden verworfen.
+  Sätze, neue Rekorde. Leere/nicht abgehakte Sätze werden beim Beenden verworfen;
+  Beenden setzt mindestens einen abgehakten Satz voraus, sonst nur Verwerfen.
+- Routinen-Editor speichert automatisch (kein Speichern-Button).
 
 ## Rechenregeln (mit Tests)
 
@@ -148,15 +153,19 @@ interface Workout { id: string; name: string; routineId?: string; status: 'activ
 - e1RM (Epley): `reps < 1` oder `weight ≤ 0` → 0; `reps = 1` → `weight`;
   sonst `weight × (1 + reps / 30)`.
 - Woche: Montag 00:00 Ortszeit.
-- Rekorde (nur zählbare Sätze, nur wenn es vorherige Historie der Übung gibt):
-  schwerstes Gewicht, bestes e1RM, meiste Wdh. bei genau diesem Gewicht. Vergleich
-  gegen alle früheren Workouts **und** frühere Sätze im selben Workout.
+- Rekorde (nur zählbare Sätze, nur wenn die Übung schon in einem früheren Workout
+  vorkam – die erste Einheit setzt die Basis): schwerstes Gewicht, bestes e1RM,
+  meiste Wdh. bei genau diesem Gewicht. Vergleich gegen alle früheren Workouts
+  **und** frühere Sätze im selben Workout.
 - Kraftindex einer Muskelgruppe im Zeitraum: die bis zu 3 Übungen mit dieser
   Muskelgruppe als primär, die im Zeitraum am häufigsten (Anzahl Workouts) mit
   Gewicht trainiert wurden; pro Woche bestes e1RM je Übung, relativ zum ersten
   Wochenwert der Übung im Zeitraum (= 100 %), gemittelt über die Übungen mit
   Daten in der Woche.
-- Trend-Pfeil: Mittel der letzten 4 Wochen vs. der 4 davor; ±10 % Schwelle.
+- Trend-Pfeil: Mittel der letzten 4 abgeschlossenen Wochen vs. der 4 davor;
+  ±10 % Schwelle; unabhängig vom gewählten Zeitraum.
+- Zeitraum beginnt frühestens in der Woche des ersten Workouts; „Ø pro Woche“
+  mittelt über abgeschlossene Wochen (die laufende Woche zählt nicht).
 
 ## Fortschritt, Verlauf, Daten (Etappen 4–5)
 
@@ -165,9 +174,16 @@ interface Workout { id: string; name: string; routineId?: string; status: 'activ
 - Pro Übung: bestes Gewicht, e1RM, Volumen über Zeit, Rekordliste, Historie.
 - Verlauf: Liste + Monatskalender; Workout ansehen, bearbeiten (gleicher Editor
   ohne Timer), löschen.
-- Export JSON (alles, inkl. eigene/geänderte Übungen) und Import (ersetzt nach
-  Bestätigung, mit Validierung). CSV: eine Zeile pro abgeschlossenem Satz.
-- Einstellungen: Standard-Pause, Gewichtsschritt (1,25 / 2,5 / 5 kg), Ton, Vibration.
+- Export JSON (`{app:'gymlog', format:1, exportedAt, exercises, routines,
+  workouts, settings, split}`; Übungen nur eigene und vom Nutzer geänderte bzw.
+  mit Notiz/Pausenzeit) und Import (ersetzt nach Bestätigung alles, Validierung
+  mit deutschen Fehlermeldungen, danach wird die Bibliothek neu ergänzt).
+  CSV: eine Zeile pro abgeschlossenem Satz, `;`-getrennt, Dezimalkomma, BOM.
+  Auf Handys über das Teilen-Menü (iOS: „In Dateien sichern“), sonst Download.
+- Backup-Erinnerung auf dem Startscreen, wenn die letzte Sicherung > 14 Tage her
+  ist (oder nie), „Später“ pausiert sie 7 Tage.
+- Einstellungen: Standard-Pause, Gewichtsschritt (1 / 1,25 / 2,5 / 5 kg), Ton,
+  Vibration, Signal testen, Daten (Export/Import/CSV), Info.
 
 ## Dem Umsetzer überlassen
 

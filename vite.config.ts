@@ -8,6 +8,8 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
 
 export default defineConfig({
   base: '/gymlog/',
+  // main bundle ~500 kB (React, Dexie, dnd-kit); charts are split into a lazy chunk
+  build: { chunkSizeWarningLimit: 600 },
   define: {
     __APP_VERSION__: JSON.stringify(`${pkg.version} · ${new Date().toISOString().slice(0, 10)}`),
   },
